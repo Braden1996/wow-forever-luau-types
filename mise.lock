@@ -617,6 +617,104 @@ checksum_source = "mise-versions"
 url = "https://github.com/seaofvoices/darklua/releases/download/v0.19.0/darklua-windows-x86_64.zip"
 url_api = "https://api.github.com/repos/seaofvoices/darklua/releases/assets/444056755"
 
+[[tools."http:sgt"]]
+version = "0.18.0"
+backend = "http:sgt"
+specifiers = ["0.18.0"]
+
+[tools."http:sgt"."platforms.linux-arm64"]
+checksum = "sha256:4dd627d552cf49205731b83573c51a7c73d9c0e6fe97fc57157f288ce9402e8b"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-aarch64-unknown-linux-musl.tar.gz"
+
+[tools."http:sgt"."platforms.linux-arm64-musl"]
+checksum = "sha256:4dd627d552cf49205731b83573c51a7c73d9c0e6fe97fc57157f288ce9402e8b"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-aarch64-unknown-linux-musl.tar.gz"
+
+[tools."http:sgt"."platforms.linux-x64"]
+checksum = "sha256:98d9189cf99cf4ed50b7b4d72a66b852428e89e869f04f6b3b0de9534215c915"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-x86_64-unknown-linux-musl.tar.gz"
+
+[tools."http:sgt"."platforms.linux-x64-baseline"]
+checksum = "sha256:98d9189cf99cf4ed50b7b4d72a66b852428e89e869f04f6b3b0de9534215c915"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-x86_64-unknown-linux-musl.tar.gz"
+
+[tools."http:sgt"."platforms.linux-x64-musl"]
+checksum = "sha256:98d9189cf99cf4ed50b7b4d72a66b852428e89e869f04f6b3b0de9534215c915"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-x86_64-unknown-linux-musl.tar.gz"
+
+[tools."http:sgt"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:98d9189cf99cf4ed50b7b4d72a66b852428e89e869f04f6b3b0de9534215c915"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-x86_64-unknown-linux-musl.tar.gz"
+
+[tools."http:sgt"."platforms.macos-arm64"]
+checksum = "sha256:ef7101df9dd905df4afc80b7acdd4fa848cca4b953aebec9d0987fc96f9716ba"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-aarch64-apple-darwin.tar.gz"
+
+[tools."http:sgt"."platforms.macos-x64"]
+checksum = "sha256:765d1406e536f79083a1db72f2a1343ff0ba98f438b2b1284261b066c5673e67"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-x86_64-apple-darwin.tar.gz"
+
+[tools."http:sgt"."platforms.macos-x64-baseline"]
+checksum = "sha256:765d1406e536f79083a1db72f2a1343ff0ba98f438b2b1284261b066c5673e67"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-x86_64-apple-darwin.tar.gz"
+
+[tools."http:sgt"."platforms.windows-x64"]
+checksum = "sha256:19f70062b9b447b302645fcdb736cb9075dc7a74189cb0372989919144063822"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-x86_64-pc-windows-msvc.tar.gz"
+
+[tools."http:sgt"."platforms.windows-x64-baseline"]
+checksum = "sha256:19f70062b9b447b302645fcdb736cb9075dc7a74189cb0372989919144063822"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.0/sgt-x86_64-pc-windows-msvc.tar.gz"
+
+[[tools."http:woof"]]
+version = "0.3.1"
+backend = "http:woof"
+specifiers = ["0.3.1"]
+
+[tools."http:woof"."platforms.linux-arm64"]
+checksum = "sha256:311035e4a30e6649deffde5d3c61a62aef8adba13676da44176d5e18b1bdf27f"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-aarch64-unknown-linux-musl.tar.gz"
+
+[tools."http:woof"."platforms.linux-arm64-musl"]
+checksum = "sha256:311035e4a30e6649deffde5d3c61a62aef8adba13676da44176d5e18b1bdf27f"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-aarch64-unknown-linux-musl.tar.gz"
+
+[tools."http:woof"."platforms.linux-x64"]
+checksum = "sha256:10a7ef1a1f31052a7f4d1c97ea35aefb19224faee1c932a1973a7e15e9fc3488"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-x86_64-unknown-linux-musl.tar.gz"
+
+[tools."http:woof"."platforms.linux-x64-baseline"]
+checksum = "sha256:10a7ef1a1f31052a7f4d1c97ea35aefb19224faee1c932a1973a7e15e9fc3488"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-x86_64-unknown-linux-musl.tar.gz"
+
+[tools."http:woof"."platforms.linux-x64-musl"]
+checksum = "sha256:10a7ef1a1f31052a7f4d1c97ea35aefb19224faee1c932a1973a7e15e9fc3488"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-x86_64-unknown-linux-musl.tar.gz"
+
+[tools."http:woof"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:10a7ef1a1f31052a7f4d1c97ea35aefb19224faee1c932a1973a7e15e9fc3488"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-x86_64-unknown-linux-musl.tar.gz"
+
+[tools."http:woof"."platforms.macos-arm64"]
+checksum = "sha256:85519f1a35d59840d15a5175d3b235323e2e72eff41d439cc7b518630406f5d2"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-aarch64-apple-darwin.tar.gz"
+
+[tools."http:woof"."platforms.macos-x64"]
+checksum = "sha256:d2a7406a609b73760c68835bb3690fdcd79bf6bb432b8fe511475bde2d815ece"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-x86_64-apple-darwin.tar.gz"
+
+[tools."http:woof"."platforms.macos-x64-baseline"]
+checksum = "sha256:d2a7406a609b73760c68835bb3690fdcd79bf6bb432b8fe511475bde2d815ece"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-x86_64-apple-darwin.tar.gz"
+
+[tools."http:woof"."platforms.windows-x64"]
+checksum = "sha256:650c33dcd354b11b6d144e1c6160c40edb9a2957bd6c13fbed2eeca1b10f099a"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-x86_64-pc-windows-msvc.tar.gz"
+
+[tools."http:woof"."platforms.windows-x64-baseline"]
+checksum = "sha256:650c33dcd354b11b6d144e1c6160c40edb9a2957bd6c13fbed2eeca1b10f099a"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.1/woof-x86_64-pc-windows-msvc.tar.gz"
+
 [[tools.node]]
 version = "26.13.1"
 backend = "core:node"

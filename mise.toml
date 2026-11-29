@@ -19,7 +19,7 @@ experimental = true
 "node" = "26.13.1" # the docs site: runs Astro
 
 [tools."http:sgt"]
-version = "0.15.0"
+version = "0.18.0"
 bin_path = "."
 
 [tools."http:sgt".platforms]
@@ -30,7 +30,7 @@ macos-x64 = { url = "https://github.com/Braden1996/sergeant-releases/releases/do
 windows-x64 = { url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{version}}/sgt-x86_64-pc-windows-msvc.tar.gz" }
 
 [tools."http:woof"]
-version = "0.3.0"
+version = "0.3.1"
 bin_path = "."
 
 [tools."http:woof".platforms]
