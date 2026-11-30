@@ -15869,6 +15869,10 @@
       "source": "docs",
       "status": "typed"
     },
+    "C_BattleNet.IsGameAccountOnSameRealm": {
+      "source": "docs",
+      "status": "typed"
+    },
     "C_BattleNet.SearchFriends": {
       "source": "docs",
       "status": "typed"
@@ -25177,6 +25181,10 @@
       "status": "typed"
     },
     "C_Mail.HasInboxMoney": {
+      "source": "docs",
+      "status": "typed"
+    },
+    "C_Mail.IsCODEnabled": {
       "source": "docs",
       "status": "typed"
     },
@@ -46863,6 +46871,10 @@
       "note": "the annotations declare it without types (C API)",
       "status": "untyped"
     },
+    "GetTalentMicroButton": {
+      "note": "no type source (FrameXML)",
+      "status": "untyped"
+    },
     "GetTalentTierInfo": {
       "source": "annotations",
       "status": "typed"
@@ -49176,6 +49188,10 @@
       "note": "the annotations declare it without types (C API)",
       "status": "untyped"
     },
+    "IsStarterTalentTutorialEnabled": {
+      "note": "no type source (FrameXML)",
+      "status": "untyped"
+    },
     "IsStealthed": {
       "source": "docs",
       "status": "typed"
@@ -49200,6 +49216,10 @@
     "IsSwimming": {
       "source": "docs",
       "status": "typed"
+    },
+    "IsTalentTutorialEnabled": {
+      "note": "no type source (FrameXML)",
+      "status": "untyped"
     },
     "IsTargetLoose": {
       "source": "docs",
@@ -50429,6 +50449,10 @@
       "status": "untyped"
     },
     "MainMenuMicroButton_GetAlertPriority": {
+      "note": "no type source (FrameXML)",
+      "status": "untyped"
+    },
+    "MainMenuMicroButton_GetPlayerSpellsAlertButtons": {
       "note": "no type source (FrameXML)",
       "status": "untyped"
     },

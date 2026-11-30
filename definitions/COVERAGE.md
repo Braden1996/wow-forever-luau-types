@@ -6,7 +6,7 @@ CI fails if an API that was typed becomes untyped.
 
 | Category | Typed | Untyped | Excluded | Typed share |
 | --- | ---: | ---: | ---: | ---: |
-| Functions (global and `C_*` namespaces) | 5917 | 6855 | 393 | 46.3% |
+| Functions (global and `C_*` namespaces) | 5919 | 6859 | 393 | 46.3% |
 | Widget and script-object methods | 1720 | 13 | 0 | 99.2% |
 | Events (payload types) | 1816 | 0 | 0 | 100.0% |
 | Structures and mixins | 840 | 0 | 0 | 100.0% |
@@ -17,16 +17,16 @@ CI fails if an API that was typed becomes untyped.
 
 | Kind | Typed | Untyped | Excluded | Typed share |
 | --- | ---: | ---: | ---: | ---: |
-| C API (the game's native functions) | 5757 | 1147 | 0 | 83.4% |
+| C API (the game's native functions) | 5759 | 1147 | 0 | 83.4% |
 | Lua library and WoW's Lua extensions | 59 | 17 | 112 | 77.6% |
-| FrameXML (Blizzard's own UI code) | 101 | 5691 | 1 | 1.7% |
+| FrameXML (Blizzard's own UI code) | 101 | 5695 | 1 | 1.7% |
 
 ## Sources of typed APIs
 
 | Category | Source | Count |
 | --- | --- | ---: |
 | functions | annotations | 876 |
-| functions | docs | 5036 |
+| functions | docs | 5038 |
 | functions | docs+annotations | 2 |
 | functions | generator | 1 |
 | functions | supplements | 2 |
@@ -45,7 +45,7 @@ CI fails if an API that was typed becomes untyped.
 | Category | Status | Note | Count |
 | --- | --- | --- | ---: |
 | functions | untyped | no type source (C API) | 12 |
-| functions | untyped | no type source (FrameXML) | 5690 |
+| functions | untyped | no type source (FrameXML) | 5694 |
 | functions | untyped | no type source (Lua) | 17 |
 | functions | untyped | the annotations declare it without types (C API) | 1135 |
 | functions | untyped | the annotations declare it without types (FrameXML) | 1 |
@@ -72,8 +72,8 @@ libraries that wrap the API (`maybe`: one nilable result; `record`: several name
 | `overloaded` | 5 | 0 |
 | `protected` | 1 | 65 |
 | `record` | 572 | 103 |
-| `untyped` | 6855 | 13 |
-| `value` | 2720 | 542 |
+| `untyped` | 6859 | 13 |
+| `value` | 2722 | 542 |
 | `variadic` | 39 | 78 |
 | `void` | 1409 | 668 |
 
