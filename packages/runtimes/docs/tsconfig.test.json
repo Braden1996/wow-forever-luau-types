@@ -1,5 +1,6 @@
 {
   "extends": ["../../../tsconfig.base.json", "@sgt-build/tsconfig/bun-test"],
+  "files": ["fixtures/repository-tests/catalog.test.ts", "fixtures/repository-tests/agreement.test.ts"],
   "compilerOptions": {
     "types": ["astro/client", "bun", "node"]
   }

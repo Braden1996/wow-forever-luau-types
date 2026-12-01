@@ -10,8 +10,8 @@ import { join, relative } from "node:path";
 
 import { Checker } from "luau-web-checker";
 
-import { findRepoRoot, readDefinitionsSource } from "../api/load.ts";
-import { readDisabledGlobals } from "./build-checker.ts";
+import { findRepoRoot, readDefinitionsSource } from "../../src/lib/api/load.ts";
+import { readDisabledGlobals } from "../../src/lib/luau/build-checker.ts";
 
 const root = findRepoRoot();
 const definitions = readDefinitionsSource(root);

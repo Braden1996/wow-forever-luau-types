@@ -84,7 +84,7 @@ local function tocFiles(dir: string, fail: (string) -> ()): { string }
 end
 
 -- The files the `build` task in the template's mise.toml compiles, as `File`, sorted.
-local function buildTaskFiles(dir: string, fail: (string) -> ()): { string }
+local function buildTaskFiles(dir: string, fail: (string) -> ()): ({ string }, string?)
 	local path = dir .. "/mise.toml"
 	local decoded: any = serde.decode("toml", fs.readFile(path))
 	local build = decoded.tasks and decoded.tasks.build
@@ -109,7 +109,14 @@ local function buildTaskFiles(dir: string, fail: (string) -> ()): { string }
 		fail(path .. ": the build task compiles no files")
 	end
 	table.sort(files)
-	return files
+	local darkluaPin: unknown = if type(decoded.tools) == "table"
+		then decoded.tools["github:seaofvoices/darklua"]
+		else nil
+	if type(darkluaPin) ~= "string" then
+		fail(path .. ": missing pinned Darklua version")
+		return files, nil
+	end
+	return files, darkluaPin
 end
 
 local failures = 0
@@ -135,7 +142,20 @@ for _, name in templates do
 	local loaded = tocFiles(dir, fail)
 	local sortedLoaded = table.clone(loaded)
 	table.sort(sortedLoaded)
-	local built = buildTaskFiles(dir, fail)
+	local built, darkluaPin = buildTaskFiles(dir, fail)
+	local darkluaVersion = process.exec("darklua", { "--version" })
+	local actualVersion = string.match(darkluaVersion.stdout, "^darklua%s+(%S+)")
+	local rightCompiler = darkluaVersion.ok and darkluaPin ~= nil and darkluaPin == actualVersion
+	if not rightCompiler then
+		fail(
+			string.format(
+				"%s: expected Darklua %s on PATH, got %s",
+				dir,
+				darkluaPin or "(missing pin)",
+				actualVersion or "(unavailable)"
+			)
+		)
+	end
 	if table.concat(sortedLoaded, ", ") ~= table.concat(built, ", ") then
 		fail(
 			string.format(
@@ -148,6 +168,9 @@ for _, name in templates do
 	end
 
 	for _, file in loaded do
+		if not rightCompiler then
+			break
+		end
 		local source = dir .. "/src/" .. file .. ".luau"
 		if not fs.isFile(source) then
 			fail(source .. " is missing (the .toc loads build/" .. file .. ".lua)")
