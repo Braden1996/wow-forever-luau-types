@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - if: github.event_name == 'pull_request'
-        uses: Braden1996/sergeant-releases/actions/pr-title@v0.18.2 # zizmor: ignore[unpinned-uses]
+        uses: Braden1996/sergeant-releases/actions/pr-title@v0.18.3 # zizmor: ignore[unpinned-uses]
         with:
           scopes: generator,definitions,upstream,supplements,template,tests,ci,docs,deps,repo,tools
       - name: Validate the automated upstream title

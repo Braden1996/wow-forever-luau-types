@@ -618,53 +618,53 @@ url = "https://github.com/seaofvoices/darklua/releases/download/v0.19.0/darklua-
 url_api = "https://api.github.com/repos/seaofvoices/darklua/releases/assets/444056755"
 
 [[tools."http:sgt"]]
-version = "0.18.2"
+version = "0.18.3"
 backend = "http:sgt"
-specifiers = ["0.18.2"]
+specifiers = ["0.18.3"]
 
 [tools."http:sgt"."platforms.linux-arm64"]
-checksum = "sha256:e0177ce0fc02a355d2168f34818169afbe45c7d44af1c56d960170551566769e"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:f1e4fefb0a92eba9d3306aee77a575a36155e916cca2c90214c0400924c39bf8"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-aarch64-unknown-linux-musl.tar.gz"
 
 [tools."http:sgt"."platforms.linux-arm64-musl"]
-checksum = "sha256:e0177ce0fc02a355d2168f34818169afbe45c7d44af1c56d960170551566769e"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:f1e4fefb0a92eba9d3306aee77a575a36155e916cca2c90214c0400924c39bf8"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-aarch64-unknown-linux-musl.tar.gz"
 
 [tools."http:sgt"."platforms.linux-x64"]
-checksum = "sha256:8ac8b5b5d36c7151e79a7071da3655600f2f5ecd44bbf79d05aed2a339f1376c"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:6259ecc4b820b640ed9be99bdd3d3701df3f36187af38666f7522615545320f3"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-x86_64-unknown-linux-musl.tar.gz"
 
 [tools."http:sgt"."platforms.linux-x64-baseline"]
-checksum = "sha256:8ac8b5b5d36c7151e79a7071da3655600f2f5ecd44bbf79d05aed2a339f1376c"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:6259ecc4b820b640ed9be99bdd3d3701df3f36187af38666f7522615545320f3"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-x86_64-unknown-linux-musl.tar.gz"
 
 [tools."http:sgt"."platforms.linux-x64-musl"]
-checksum = "sha256:8ac8b5b5d36c7151e79a7071da3655600f2f5ecd44bbf79d05aed2a339f1376c"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:6259ecc4b820b640ed9be99bdd3d3701df3f36187af38666f7522615545320f3"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-x86_64-unknown-linux-musl.tar.gz"
 
 [tools."http:sgt"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:8ac8b5b5d36c7151e79a7071da3655600f2f5ecd44bbf79d05aed2a339f1376c"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:6259ecc4b820b640ed9be99bdd3d3701df3f36187af38666f7522615545320f3"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-x86_64-unknown-linux-musl.tar.gz"
 
 [tools."http:sgt"."platforms.macos-arm64"]
-checksum = "sha256:e7abd9524ed440a627ce6fcc158d11813354b3b1a9ba62eee4ae79d9d2bc4913"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:bd69fb9cb45a512a12efdd6bf8713de5346390288e847d9c79ea794ae9659a68"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-aarch64-apple-darwin.tar.gz"
 
 [tools."http:sgt"."platforms.macos-x64"]
-checksum = "sha256:80efc249d6969506bfbc67c9e5cbd68fc78b4b3a9e74c8534c7bb389d4cd86df"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-x86_64-apple-darwin.tar.gz"
+checksum = "sha256:2e4fb8a11f4a64386099b34dc4e3d830db10b899c7e1395bac0dc5fa7bd77c0a"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-x86_64-apple-darwin.tar.gz"
 
 [tools."http:sgt"."platforms.macos-x64-baseline"]
-checksum = "sha256:80efc249d6969506bfbc67c9e5cbd68fc78b4b3a9e74c8534c7bb389d4cd86df"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-x86_64-apple-darwin.tar.gz"
+checksum = "sha256:2e4fb8a11f4a64386099b34dc4e3d830db10b899c7e1395bac0dc5fa7bd77c0a"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-x86_64-apple-darwin.tar.gz"
 
 [tools."http:sgt"."platforms.windows-x64"]
-checksum = "sha256:faa527d54135ef661f829f064feda39ab4dcc77d0211c3c2f3fe7aeb7f068ff3"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-x86_64-pc-windows-msvc.tar.gz"
+checksum = "sha256:94ae3d88a7f203b5d0113d25914a12f95dbbb033e8b08298e27d7c9f05d2f96f"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-x86_64-pc-windows-msvc.tar.gz"
 
 [tools."http:sgt"."platforms.windows-x64-baseline"]
-checksum = "sha256:faa527d54135ef661f829f064feda39ab4dcc77d0211c3c2f3fe7aeb7f068ff3"
-url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/sgt-x86_64-pc-windows-msvc.tar.gz"
+checksum = "sha256:94ae3d88a7f203b5d0113d25914a12f95dbbb033e8b08298e27d7c9f05d2f96f"
+url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/sgt-x86_64-pc-windows-msvc.tar.gz"
 
 [[tools."http:woof"]]
 version = "0.3.3"
