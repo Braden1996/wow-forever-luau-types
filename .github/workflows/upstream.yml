@@ -31,8 +31,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.0 # zizmor: ignore[unpinned-uses]
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.0 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.5 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.5 # zizmor: ignore[unpinned-uses]
       - name: an open bump pull request a maintainer has worked on is left alone
         id: existing
         env:
