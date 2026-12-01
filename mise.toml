@@ -30,7 +30,7 @@ macos-x64 = { url = "https://github.com/Braden1996/sergeant-releases/releases/do
 windows-x64 = { url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{version}}/sgt-x86_64-pc-windows-msvc.tar.gz" }
 
 [tools."http:woof"]
-version = "0.3.3"
+version = "0.3.4"
 bin_path = "."
 
 [tools."http:woof".platforms]
