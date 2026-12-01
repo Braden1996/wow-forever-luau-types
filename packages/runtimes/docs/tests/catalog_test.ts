@@ -3,10 +3,10 @@
 
 import { describe, expect, test } from "bun:test";
 
-import { coverageTotals } from "./coverage.ts";
-import { buildCards, buildSearchIndex } from "./indexes.ts";
-import { loadCatalog, readReport } from "./load.ts";
-import { apiPaths } from "./paths.ts";
+import { coverageTotals } from "../src/lib/api/coverage.ts";
+import { buildCards, buildSearchIndex } from "../src/lib/api/indexes.ts";
+import { loadCatalog, readReport } from "../src/lib/api/load.ts";
+import { apiPaths } from "../src/lib/api/paths.ts";
 
 const catalog = loadCatalog();
 const { parsed } = catalog;

@@ -88,7 +88,7 @@
       ],
       "cache": false,
       "inputs": ["packages/runtimes/cli/scripts/check-workspace.effect.mjs"],
-      "tools": ["lune"],
+      "tools": ["darklua", "lune", "sgt"],
     },
     "editor-settings": {
       "description": "Verify editor settings against the generated disabled globals",
@@ -126,6 +126,22 @@
         "packages/runtimes/docs",
         "run",
         "typecheck",
+      ],
+      "cache": false,
+      "inputs": ["packages/runtimes/cli/scripts/check-workspace.effect.mjs"],
+      "tools": ["bun", "node"],
+    },
+    // These Bun suites read generated definitions and addon fixtures outside the docs unit.
+    // Run them against the checkout, not the per-file import-closure view used by sgt test.
+    "docs-repository-tests": {
+      "description": "Test docs parsing and checker agreement against repository data",
+      "run": [
+        "node",
+        "packages/runtimes/cli/scripts/check-workspace.effect.mjs",
+        "bun",
+        "test",
+        "./packages/runtimes/docs/tests/catalog_test.ts",
+        "./packages/runtimes/docs/tests/agreement_test.ts",
       ],
       "cache": false,
       "inputs": ["packages/runtimes/cli/scripts/check-workspace.effect.mjs"],
