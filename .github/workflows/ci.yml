@@ -23,10 +23,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.8 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.19.0 # zizmor: ignore[unpinned-uses]
         with:
           seal-sysctl: true
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.8 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.19.0 # zizmor: ignore[unpinned-uses]
       - uses: ./.github/actions/setup-workspace # zizmor: ignore[self-repository]
       - name: Set the coverage comparison base
         env:
@@ -37,7 +37,7 @@ jobs:
           elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then base="$BEFORE"
           else base="origin/main"; fi
           echo "COVERAGE_BASE=$base" >> "$GITHUB_ENV"
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.8 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.19.0 # zizmor: ignore[unpinned-uses]
 
   ci-ok:
     if: always()
