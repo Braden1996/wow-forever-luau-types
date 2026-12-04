@@ -23,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.21.0 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.21.1 # zizmor: ignore[unpinned-uses]
         with:
           seal-sysctl: true
       - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.21.0 # zizmor: ignore[unpinned-uses]
@@ -37,7 +37,7 @@ jobs:
           elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then base="$BEFORE"
           else base="origin/main"; fi
           echo "COVERAGE_BASE=$base" >> "$GITHUB_ENV"
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.21.0 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.21.1 # zizmor: ignore[unpinned-uses]
 
   ci-ok:
     if: always()

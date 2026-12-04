@@ -24,12 +24,12 @@ jobs:
           persist-credentials: false
       - name: Verify the tag is on main
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.21.0 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.21.1 # zizmor: ignore[unpinned-uses]
         with:
           seal-sysctl: true
       - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.21.0 # zizmor: ignore[unpinned-uses]
       - uses: ./.github/actions/setup-workspace # zizmor: ignore[self-repository]
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.21.0 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.21.1 # zizmor: ignore[unpinned-uses]
 
   publish:
     needs: verify
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.21.0 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.21.1 # zizmor: ignore[unpinned-uses]
       - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.21.0 # zizmor: ignore[unpinned-uses]
       - name: Pack the definitions and metadata
         id: pack

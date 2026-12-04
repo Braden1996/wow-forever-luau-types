@@ -19,7 +19,7 @@ experimental = true
 "node" = "26.13.1" # the docs site: runs Astro
 
 [tools."http:sgt"]
-version = "0.21.0"
+version = "0.21.1"
 bin_path = "."
 
 [tools."http:sgt".platforms]
