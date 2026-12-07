@@ -10,6 +10,7 @@
       "RequiresFriendList": 20,
       "RequiresNonReadOnlyCVar": 2,
       "RequiresNonSecureCVar": 2,
+      "RequiresPlayerPositionAccess": 1,
       "RequiresRecentAllies": 9,
       "RequiresSpellDiminishUI": 3,
       "RequiresValidActionSlot": 24,
@@ -34,7 +35,7 @@
     "annotationFiles": 467,
     "anyOccurrences": 387,
     "derivedStructures": 32,
-    "globalFunctions": 6587,
+    "globalFunctions": 6591,
     "globalTables": 402,
     "globalValues": 839,
     "scriptObjects": 16,
@@ -45,13 +46,13 @@
   "functionsByClientList": {
     "C API": {
       "excluded": 0,
-      "typed": 5757,
+      "typed": 5759,
       "untyped": 1147
     },
     "FrameXML": {
       "excluded": 1,
       "typed": 101,
-      "untyped": 5691
+      "untyped": 5695
     },
     "Lua": {
       "excluded": 112,
@@ -65,13 +66,13 @@
     "functions": {
       "excluded": 393,
       "generic": 13,
-      "maybe": 1155,
+      "maybe": 1156,
       "opaque": 3,
       "overloaded": 5,
       "protected": 1,
       "record": 572,
-      "untyped": 6855,
-      "value": 2720,
+      "untyped": 6859,
+      "value": 2721,
       "variadic": 39,
       "void": 1409
     },
@@ -99,8 +100,8 @@
     },
     "functions": {
       "excluded": 393,
-      "typed": 5917,
-      "untyped": 6855
+      "typed": 5919,
+      "untyped": 6859
     },
     "structures": {
       "excluded": 0,
@@ -155,12 +156,12 @@
       "repository": "Ketho/vscode-wow-api"
     },
     "docs": {
-      "commit": "bebcb6bf309cf41b41bd74f8ca651e6a105b2676",
+      "commit": "e52e9b10ac9a55e7e3a7956f407da0872bf8a922",
       "repository": "Gethe/wow-ui-source",
       "sparse": "Interface/AddOns/Blizzard_APIDocumentationGenerated"
     },
     "resources": {
-      "commit": "e230342a476eb4ef484ba7b34adc0da6ecc6acc1",
+      "commit": "bac27281b3eefc8d1cce526c96ad63a2039d41ad",
       "repository": "Ketho/BlizzardInterfaceResources"
     }
   }

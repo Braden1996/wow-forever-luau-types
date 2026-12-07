@@ -1,7 +1,7 @@
 -- World of Warcraft: Forever API definitions for luau-lsp (requires Luau's new type solver).
 -- GENERATED FILE: do not edit. Regenerate with `moon run generator:generate`.
--- Existence: Ketho/BlizzardInterfaceResources@e230342a476eb4ef484ba7b34adc0da6ecc6acc1
--- Types:     Gethe/wow-ui-source@bebcb6bf309cf41b41bd74f8ca651e6a105b2676 (Blizzard_APIDocumentationGenerated)
+-- Existence: Ketho/BlizzardInterfaceResources@bac27281b3eefc8d1cce526c96ad63a2039d41ad
+-- Types:     Gethe/wow-ui-source@e52e9b10ac9a55e7e3a7956f407da0872bf8a922 (Blizzard_APIDocumentationGenerated)
 --            Ketho/vscode-wow-api@d0b5b51fac4c52c493371b9b18e66ce604ea4326 (MIT licence)
 
 -- Events -------------------------------------------------------------------------------------
@@ -6050,6 +6050,7 @@ export type BNetGameAccountInfo = {
 	factionName: string?,
 	gameAccountID: number,
 	hasFocus: boolean,
+	hasRealmInfo: boolean,
 	isAppearOffline: boolean,
 	isGameAFK: boolean,
 	isGameBusy: boolean,
@@ -16135,6 +16136,7 @@ declare C_BattleNet: {
 	IsBattleNetFriendsListEnabled: () -> boolean,
 	IsBattleNetFriendsListSupported: () -> boolean,
 	IsFriendTagSupportedForCurrentGameType: (friendTag: Enum_BattleNetFriendTag) -> boolean,
+	IsGameAccountOnSameRealm: (id: number) -> boolean,
 	SearchFriends: (searchInfo: AuroraFriendsSearchInfo) -> { number }?,
 	SendGameData: (gameAccountID: number, prefix: stringView, data: stringView) -> Enum_SendAddonMessageResult,
 	SendTitleFriendInviteByName: (name: string) -> (),
@@ -18652,6 +18654,7 @@ declare C_Mail: {
 	CanCheckInbox: () -> (boolean, number),
 	GetCraftingOrderMailInfo: (inboxIndex: number) -> CraftingOrderMailInfo?,
 	HasInboxMoney: (inboxIndex: number) -> boolean,
+	IsCODEnabled: () -> boolean,
 	IsCommandPending: () -> boolean,
 	SetOpeningAll: (openingAll: boolean) -> (),
 }
@@ -18855,7 +18858,7 @@ declare C_NameUtil: {
 	ReplaceSurnameSeparatorWithLinkSeparator: (fullName: string) -> string,
 }
 declare C_Navigation: {
-	GetDistance: () -> number,
+	GetDistance: () -> number?,
 	GetFrame: () -> ScriptRegion?,
 	GetNearestPartyMemberToken: () -> string?,
 	GetNextWaypointForMap: (uiMapID: number) -> (number?, number?, string?),
@@ -22424,6 +22427,7 @@ declare Constants: {
 	},
 	EncodingLimits: {
 		EncodingDecompressSizeLimit: number,
+		EncodingDeserializeSizeLimit: number,
 		EncodingStackSizeLimit: number,
 	},
 	EncounterTimelineEventConstants: {
@@ -34349,6 +34353,7 @@ declare function GetTableColor(...: unknown): (...unknown)
 declare function GetTalentInfoByID(...: unknown): (...unknown)
 declare function GetTalentInfoBySpecialization(...: unknown): (...unknown)
 declare function GetTalentLink(...: unknown): (...unknown)
+declare function GetTalentMicroButton(...: unknown): (...unknown)
 declare function GetTalentTierInfo(tier: number, specGroupIndex: number, isInspect: boolean?, inspectUnit: string?): (boolean, number, number)
 declare function GetTargetTradeCurrency(...: unknown): (...unknown)
 declare function GetTargetTradeMoney(): number
@@ -34929,11 +34934,13 @@ declare function IsShiftKeyDown(): boolean
 declare function IsSpecializationActivateSpell(...: unknown): (...unknown)
 declare IsSpellClassOrSpec: ((spellName: string) -> (string?, string)) & ((spellIndex: number, bookType: string) -> ())
 declare function IsSpellValidForPendingGlyph(...: unknown): (...unknown)
+declare function IsStarterTalentTutorialEnabled(...: unknown): (...unknown)
 declare function IsStealthed(): boolean
 declare function IsStoryQuest(...: unknown): (...unknown)
 declare function IsSubmerged(unit: UnitToken?): boolean
 declare function IsSummonConfirmationDialogVisible(...: unknown): (...unknown)
 declare function IsSwimming(unit: UnitToken?): boolean
+declare function IsTalentTutorialEnabled(...: unknown): (...unknown)
 declare function IsTargetLoose(): boolean
 declare function IsTestBuild(): boolean
 declare function IsThreatWarningEnabled(): boolean
@@ -35579,6 +35586,7 @@ declare function MainMenuBarPerformanceBarFrame_OnEnter(...: unknown): (...unkno
 declare function MainMenuBarPerformanceBarFrame_UseDetailedTooltip(...: unknown): (...unknown)
 declare function MainMenuMicroButton_AreAlertsEnabled(...: unknown): (...unknown)
 declare function MainMenuMicroButton_GetAlertPriority(...: unknown): (...unknown)
+declare function MainMenuMicroButton_GetPlayerSpellsAlertButtons(...: unknown): (...unknown)
 declare function MainMenuMicroButton_HideAlert(...: unknown): (...unknown)
 declare function MainMenuMicroButton_Init(...: unknown): (...unknown)
 declare function MainMenuMicroButton_SetAlertsEnabled(...: unknown): (...unknown)
