@@ -6,9 +6,9 @@
       "name": "wow-forever-luau-types",
       "devDependencies": {
         "@astrojs/markdown-satteri": "0.4.10",
-        "@sgt-build/oxlint-config": "0.15.0",
-        "@sgt-build/oxlint-config-react": "0.15.0",
-        "@sgt-build/tsconfig": "0.15.0",
+        "@sgt-build/oxlint-config": "0.24.0",
+        "@sgt-build/oxlint-config-react": "0.24.0",
+        "@sgt-build/tsconfig": "0.24.0",
         "@types/node": "catalog:",
         "oxlint": "1.95.0",
         "oxlint-tsgolint": "7.0.2009",
@@ -341,11 +341,11 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
 
-    "@sgt-build/oxlint-config": ["@sgt-build/oxlint-config@0.15.0", "", { "peerDependencies": { "oxlint": ">=1.0.0", "oxlint-tsgolint": ">=0.16.0" } }, "sha512-Psi+3GkFqi0q1NIYdW7eAbAkgXwCzKB28MFC2iKZr3AZzxtR87eMAZ5o00qWlvl9OTY5PUPoxvr+3ygmJJMrVw=="],
+    "@sgt-build/oxlint-config": ["@sgt-build/oxlint-config@0.24.0", "", { "peerDependencies": { "oxlint": ">=1.0.0", "oxlint-tsgolint": ">=0.16.0" } }, "sha512-fmgd2GCkRoiXBoFI9xd/ZEW1/TWXeOW/4LjXVBwc6oR1TnqQplN3vPyRfqlxM2OLrxT6AyHsHnpoIWSk4tWJow=="],
 
-    "@sgt-build/oxlint-config-react": ["@sgt-build/oxlint-config-react@0.15.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.15.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-En12380yrfaDxgd/mPkkFSFgLJ+MGlQP05xtIQkWaMuwyWGvOhbH/DG+o9nytatVVgyZm68hekWtoTPYfawuEQ=="],
+    "@sgt-build/oxlint-config-react": ["@sgt-build/oxlint-config-react@0.24.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.24.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-8CWxWIwMh8IxoRWlnM+3O0DZ3MO/Geb0kF+iy4ug4XR5fnKHVGNjkXuUjDEeoQOVzUJFpoBEjvZ+DzQGV2cN/A=="],
 
-    "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.15.0", "", {}, "sha512-scgFkQLUFL3xwr4qlQjgxHLZv2SDlODzXlZVtIa0AzYbhYUHQ/2bKNTg6fUzrojc/DacGxiyDofk/DP0Qrqwcg=="],
+    "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.24.0", "", {}, "sha512-b4VWV9/zBh+U+yMcp29agEtOY8+laVdsyXXHNTLR+btfDuDHJxS8fAdQPQOie9mlCzbw+VKy1AT7IP5oJmUo1g=="],
 
     "@shikijs/core": ["@shikijs/core@4.6.0", "", { "dependencies": { "@shikijs/primitive": "4.6.0", "@shikijs/types": "4.6.0", "@shikijs/vscode-textmate": "^10.1.0", "@types/hast": "^3.0.5", "hast-util-to-html": "^9.0.6" } }, "sha512-bfd4OKgvoyXYiYmMRuleA656P4V7M/Du9lcTl38Ngm6KszMj7bq4J1IGZwSYR4c95Tv5UQALtYNWUwaI9UT3xw=="],
 
