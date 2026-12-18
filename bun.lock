@@ -6,8 +6,8 @@
       "name": "wow-forever-luau-types",
       "devDependencies": {
         "@astrojs/markdown-satteri": "0.4.10",
-        "@sgt-build/oxlint-config": "0.15.0",
-        "@sgt-build/oxlint-config-react": "0.15.0",
+        "@sgt-build/oxlint-config": "0.27.0",
+        "@sgt-build/oxlint-config-react": "0.27.0",
         "@sgt-build/tsconfig": "0.27.0",
         "@types/node": "catalog:",
         "oxlint": "1.95.0",
@@ -341,9 +341,9 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
 
-    "@sgt-build/oxlint-config": ["@sgt-build/oxlint-config@0.15.0", "", { "peerDependencies": { "oxlint": ">=1.0.0", "oxlint-tsgolint": ">=0.16.0" } }, "sha512-Psi+3GkFqi0q1NIYdW7eAbAkgXwCzKB28MFC2iKZr3AZzxtR87eMAZ5o00qWlvl9OTY5PUPoxvr+3ygmJJMrVw=="],
+    "@sgt-build/oxlint-config": ["@sgt-build/oxlint-config@0.27.0", "", { "peerDependencies": { "oxlint": ">=1.0.0", "oxlint-tsgolint": ">=0.16.0" } }, "sha512-YW+UkSm27HfRH59Ib0dXc0ZZESlB5+IGWpH4+fIaqmVZv8haEQpo8/yFDMn9mQAJyleQXt1nsguP499RpSj4Xg=="],
 
-    "@sgt-build/oxlint-config-react": ["@sgt-build/oxlint-config-react@0.15.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.15.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-En12380yrfaDxgd/mPkkFSFgLJ+MGlQP05xtIQkWaMuwyWGvOhbH/DG+o9nytatVVgyZm68hekWtoTPYfawuEQ=="],
+    "@sgt-build/oxlint-config-react": ["@sgt-build/oxlint-config-react@0.27.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.27.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-dvYkdNYw4ScN0jMHOrJ2MvEFqubHO62sGvX58+4kIhsp1hUG2y4WLwMfZMh6ZDvEiSOhhqM5Iw4nkmRKLraVMQ=="],
 
     "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.27.0", "", {}, "sha512-/UBegNdssbFRL2JaGCr1oY3tNW6ndINsMgWJ3p2DYAK3ryRLGnGnjFA1bY8VZCKP7/2Kmixp9TuDMFY1tuTIgA=="],
 
