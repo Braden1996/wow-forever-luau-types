@@ -4,7 +4,7 @@ import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import type { AstroUserConfig } from "astro";
 import { defineConfig } from "astro/config";
-import starlightWarcraft from "starlight-warcraft";
+import { starlightWarcraft } from "starlight-warcraft";
 
 import { BASE } from "./src/lib/base.ts";
 import { checkLinks } from "./src/lib/check-links.ts";

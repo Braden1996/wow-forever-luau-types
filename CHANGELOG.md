@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-18
+
+### Changed
+
+- Verify generated definitions and build the documentation with Woof 0.3.6 and Sergeant 0.27.1. Linux builds use the default memory limit.
+
 ## [0.7.0] - 2026-11-27
 
 ### Added
