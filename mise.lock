@@ -667,53 +667,53 @@ checksum = "sha256:cccff15f282d7547df9e2cf33f018eff5a06d57dfde4baaea2408de1c4fd1
 url = "https://github.com/Braden1996/sergeant-releases/releases/download/v0.27.1/sgt-x86_64-pc-windows-msvc.tar.gz"
 
 [[tools."http:woof"]]
-version = "0.3.5"
+version = "0.3.6"
 backend = "http:woof"
-specifiers = ["0.3.5"]
+specifiers = ["0.3.6"]
 
 [tools."http:woof"."platforms.linux-arm64"]
-checksum = "sha256:0cf0a423e3ae63ca109d3a7de1a84b421efa28517211c66162d9f2a7957b3532"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8d8d79b44761b1216f316ef56d17114e89050c82fd627518d03b08779530d5e6"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-aarch64-unknown-linux-musl.tar.gz"
 
 [tools."http:woof"."platforms.linux-arm64-musl"]
-checksum = "sha256:0cf0a423e3ae63ca109d3a7de1a84b421efa28517211c66162d9f2a7957b3532"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8d8d79b44761b1216f316ef56d17114e89050c82fd627518d03b08779530d5e6"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-aarch64-unknown-linux-musl.tar.gz"
 
 [tools."http:woof"."platforms.linux-x64"]
-checksum = "sha256:a5727b966a9d8ecf876c67c031249128a3546317055d6bf32a0ee9b29a90f075"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8400d1c4bd33bd14fa0bf82485bea1659e97fec99ee6249849fe95c2a2c27320"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-x86_64-unknown-linux-musl.tar.gz"
 
 [tools."http:woof"."platforms.linux-x64-baseline"]
-checksum = "sha256:a5727b966a9d8ecf876c67c031249128a3546317055d6bf32a0ee9b29a90f075"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8400d1c4bd33bd14fa0bf82485bea1659e97fec99ee6249849fe95c2a2c27320"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-x86_64-unknown-linux-musl.tar.gz"
 
 [tools."http:woof"."platforms.linux-x64-musl"]
-checksum = "sha256:a5727b966a9d8ecf876c67c031249128a3546317055d6bf32a0ee9b29a90f075"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8400d1c4bd33bd14fa0bf82485bea1659e97fec99ee6249849fe95c2a2c27320"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-x86_64-unknown-linux-musl.tar.gz"
 
 [tools."http:woof"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:a5727b966a9d8ecf876c67c031249128a3546317055d6bf32a0ee9b29a90f075"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8400d1c4bd33bd14fa0bf82485bea1659e97fec99ee6249849fe95c2a2c27320"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-x86_64-unknown-linux-musl.tar.gz"
 
 [tools."http:woof"."platforms.macos-arm64"]
-checksum = "sha256:42d26febaadb3ffcb6e77487852175a7b25782920fc891787eaa7158a25c2d9a"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:11ccee498d0278214e6623b91fa26fd1333ce3e13f1e46b06eab067887134404"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-aarch64-apple-darwin.tar.gz"
 
 [tools."http:woof"."platforms.macos-x64"]
-checksum = "sha256:70fcf885a9a1f279ed9df177845f4a630729aba0ef15ec410157ab1753aa9294"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-x86_64-apple-darwin.tar.gz"
+checksum = "sha256:cdafe8eb690a23c31253453d217fb6816ec2a4454b9d0b73c523dd245df9900d"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-x86_64-apple-darwin.tar.gz"
 
 [tools."http:woof"."platforms.macos-x64-baseline"]
-checksum = "sha256:70fcf885a9a1f279ed9df177845f4a630729aba0ef15ec410157ab1753aa9294"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-x86_64-apple-darwin.tar.gz"
+checksum = "sha256:cdafe8eb690a23c31253453d217fb6816ec2a4454b9d0b73c523dd245df9900d"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-x86_64-apple-darwin.tar.gz"
 
 [tools."http:woof"."platforms.windows-x64"]
-checksum = "sha256:3687fa61bc3d5afc643516f514f068ae3ef416edfbd4d8bb41f8de9c35014b94"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-x86_64-pc-windows-msvc.tar.gz"
+checksum = "sha256:e24c1c46c3e60147fb8c30529d7bff344af317111ba6ee1de482a32071a1d561"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-x86_64-pc-windows-msvc.tar.gz"
 
 [tools."http:woof"."platforms.windows-x64-baseline"]
-checksum = "sha256:3687fa61bc3d5afc643516f514f068ae3ef416edfbd4d8bb41f8de9c35014b94"
-url = "https://github.com/Braden1996/woof/releases/download/v0.3.5/woof-x86_64-pc-windows-msvc.tar.gz"
+checksum = "sha256:e24c1c46c3e60147fb8c30529d7bff344af317111ba6ee1de482a32071a1d561"
+url = "https://github.com/Braden1996/woof/releases/download/v0.3.6/woof-x86_64-pc-windows-msvc.tar.gz"
 
 [[tools.node]]
 version = "26.13.1"

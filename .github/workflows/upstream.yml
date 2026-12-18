@@ -33,6 +33,8 @@ jobs:
           persist-credentials: false
       - uses: Braden1996/sergeant-releases/actions/setup@v0.27.1 # zizmor: ignore[unpinned-uses]
       - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.27.1 # zizmor: ignore[unpinned-uses]
+        with:
+          woof-version: v0.3.6
       - name: an open bump pull request a maintainer has worked on is left alone
         id: existing
         env:

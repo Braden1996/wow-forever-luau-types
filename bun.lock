@@ -47,10 +47,10 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "astro": "7.4.12",
-    "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.0/luau-web-checker-0.4.0.tgz",
+    "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.1/luau-web-checker-0.4.1.tgz",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "starlight-warcraft": "0.2.0",
+    "starlight-warcraft": "0.2.1",
   },
   "packages": {
     "@astrojs/astro2tsx": ["@astrojs/astro2tsx@0.1.5", "", { "dependencies": { "@emnapi/core": "1.11.3", "@emnapi/runtime": "1.11.3", "@napi-rs/wasm-runtime": "1.2.4" } }, "sha512-nr5F1A+mQK5jJifwVNMXrfEDd9cGT+cZfG2+ceMYqubuAdHsr6dX0wzEF1m+zaajqyYyS7XaHDK2Y5x1AzTzmA=="],
@@ -651,7 +651,7 @@
 
     "lru-cache": ["lru-cache@11.5.3", "", {}, "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg=="],
 
-    "luau-web-checker": ["luau-web-checker@https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.0/luau-web-checker-0.4.0.tgz", { "peerDependencies": { "@expressive-code/core": ">=0.40.0 <1" }, "optionalPeers": ["@expressive-code/core"] }, "sha512-sicRAFL+xW4X+FK0AOAE6iyKUZpxqEhVJctXjDvw7c/y8Sxm7II+kmy4OBw8b4DbRLtfPpSnfpMBQwgi+B1xvQ=="],
+    "luau-web-checker": ["luau-web-checker@https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.1/luau-web-checker-0.4.1.tgz", { "peerDependencies": { "@expressive-code/core": ">=0.40.0 <1" }, "optionalPeers": ["@expressive-code/core"] }, "sha512-YOYgxRY5yt2qMCaH9mmSrMGugB53qlNOV5itEcq6hiacSZS76/AHTS9mddwPA5oILud3Ubd6YKzJIEWxZ7H/PA=="],
 
     "magic-string": ["magic-string@1.4.5", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.6.0" } }, "sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w=="],
 
@@ -835,7 +835,7 @@
 
     "space-separated-tokens": ["space-separated-tokens@2.0.2", "", {}, "sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q=="],
 
-    "starlight-warcraft": ["starlight-warcraft@0.2.0", "", { "dependencies": { "@fontsource/cinzel": "5.3.0", "@radix-ui/react-slot": "1.5.0" }, "peerDependencies": { "@astrojs/starlight": ">=0.43.0", "react": ">=19.0.0" }, "optionalPeers": ["@astrojs/starlight", "react"] }, "sha512-fUiCmqTyJDExXJfSKZ4yOIA/71O22qZQn5xGU0gYmYjUY14Zm0GI+/18P+ele8HsVTMzYI4C618pqhHppU7LRw=="],
+    "starlight-warcraft": ["starlight-warcraft@0.2.1", "", { "dependencies": { "@fontsource/cinzel": "5.3.0", "@radix-ui/react-slot": "1.5.0" }, "peerDependencies": { "@astrojs/starlight": ">=0.43.0", "react": ">=19.0.0" }, "optionalPeers": ["@astrojs/starlight", "react"] }, "sha512-vULxY/Ob00x4ntkhPLFPrczNWtzh1PYk2fVWomqor7MoNaE5cWAYyMYrTb/AoLCqErDgMWeBMItsux91+bkUvg=="],
 
     "std-env": ["std-env@4.3.0", "", {}, "sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag=="],
 
