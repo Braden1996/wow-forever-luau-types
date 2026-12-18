@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-18
+
+### Fixed
+
+- Restore the definitions and API metadata at the root of the Woof archive. Version 0.7.1 put them in a subdirectory.
+
 ## [0.7.1] - 2026-12-18
 
 ### Changed
@@ -178,7 +184,10 @@ All notable changes to this project are documented here. The format follows
 - CI (freshness, samples, strict generator, StyLua, selene, typos, actionlint, zizmor), a tag-triggered release, and
   Renovate for tools, actions and both upstream pins.
 
-[Unreleased]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.7.1...v0.7.2
+[0.7.1]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.4.0...v0.4.1
