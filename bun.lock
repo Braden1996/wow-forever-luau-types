@@ -8,7 +8,7 @@
         "@astrojs/markdown-satteri": "0.4.10",
         "@sgt-build/oxlint-config": "0.15.0",
         "@sgt-build/oxlint-config-react": "0.15.0",
-        "@sgt-build/tsconfig": "0.15.0",
+        "@sgt-build/tsconfig": "0.27.0",
         "@types/node": "catalog:",
         "oxlint": "1.95.0",
         "oxlint-tsgolint": "7.0.2009",
@@ -345,7 +345,7 @@
 
     "@sgt-build/oxlint-config-react": ["@sgt-build/oxlint-config-react@0.15.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.15.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-En12380yrfaDxgd/mPkkFSFgLJ+MGlQP05xtIQkWaMuwyWGvOhbH/DG+o9nytatVVgyZm68hekWtoTPYfawuEQ=="],
 
-    "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.15.0", "", {}, "sha512-scgFkQLUFL3xwr4qlQjgxHLZv2SDlODzXlZVtIa0AzYbhYUHQ/2bKNTg6fUzrojc/DacGxiyDofk/DP0Qrqwcg=="],
+    "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.27.0", "", {}, "sha512-/UBegNdssbFRL2JaGCr1oY3tNW6ndINsMgWJ3p2DYAK3ryRLGnGnjFA1bY8VZCKP7/2Kmixp9TuDMFY1tuTIgA=="],
 
     "@shikijs/core": ["@shikijs/core@4.6.0", "", { "dependencies": { "@shikijs/primitive": "4.6.0", "@shikijs/types": "4.6.0", "@shikijs/vscode-textmate": "^10.1.0", "@types/hast": "^3.0.5", "hast-util-to-html": "^9.0.6" } }, "sha512-bfd4OKgvoyXYiYmMRuleA656P4V7M/Du9lcTl38Ngm6KszMj7bq4J1IGZwSYR4c95Tv5UQALtYNWUwaI9UT3xw=="],
 

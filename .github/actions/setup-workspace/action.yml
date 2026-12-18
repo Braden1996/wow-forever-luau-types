@@ -1,5 +1,5 @@
 name: Set up workspace tools
-description: Install the pinned docs and check tools, and provision the Bun workspace's local preset tarballs.
+description: Install the pinned docs and check tools and Lune type definitions.
 
 runs:
   using: composite
@@ -8,12 +8,6 @@ runs:
       with:
         cache: false
         install_args: bun node aqua:rhysd/actionlint aqua:zizmorcore/zizmor aqua:koalaman/shellcheck aqua:lycheeverse/lychee aqua:gitleaks/gitleaks github:seaofvoices/darklua
-    - name: Prepare preset tarballs and Lune typedefs
+    - name: Install Lune type definitions
       shell: bash
-      run: |
-        mkdir -p ../sergeant/dist/npm
-        npm pack --pack-destination ../sergeant/dist/npm \
-          @sgt-build/tsconfig@0.15.0 \
-          @sgt-build/oxlint-config@0.15.0 \
-          @sgt-build/oxlint-config-react@0.15.0
-        lune setup
+      run: lune setup

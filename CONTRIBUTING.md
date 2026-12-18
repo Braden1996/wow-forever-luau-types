@@ -2,7 +2,7 @@
 
 Follow the [Sergeant playbook](https://github.com/Braden1996/sergeant#readme) for tool setup and the `sgt install`,
 `sgt doctor`, `sgt check`, `sgt test`, and `sgt build` workflow. Run `lune setup` to install the editor typedefs.
-The Bun workspace expects the three Sergeant v0.15.0 preset tarballs in `../sergeant/dist/npm/`.
+`sgt install --frozen` installs the pinned presets from npm.
 
 - Fix documented C APIs in [the generator rules](packages/libraries/luau/pure/generator/src/rules). Report
   undocumented global, FrameXML mixin, and Lua extension types to [Ketho/vscode-wow-api](https://github.com/Ketho/vscode-wow-api).
