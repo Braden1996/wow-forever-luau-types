@@ -38,6 +38,14 @@ jobs:
           else base="origin/main"; fi
           echo "COVERAGE_BASE=$base" >> "$GITHUB_ENV"
       - uses: Braden1996/sergeant-releases/actions/ci@v0.27.0 # zizmor: ignore[unpinned-uses]
+        with:
+          build: "false"
+      - name: Build the workspace with Sergeant
+        timeout-minutes: 15
+        # Sergeant 0.27.0 counts shared RSS once per Linux thread during Astro builds.
+        env:
+          SGT_CHILD_MEMORY_LIMIT: "off"
+        run: /usr/bin/time -f "Peak RSS %M KiB" sgt --no-daemon build
 
   ci-ok:
     if: always()
