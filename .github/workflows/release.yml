@@ -51,13 +51,7 @@ jobs:
         id: pack
         run: |
           archive=".sergeant/release/wow-forever-luau-types-${GITHUB_REF_NAME#v}.zip"
-          woof pack --out "$archive" \
-            --include definitions/api-shapes.json \
-            --include definitions/luau-lsp.settings.json \
-            --include definitions/report.json \
-            --include definitions/coverage.json \
-            --include definitions/COVERAGE.md \
-            --include LICENSE --include README.md --include CHANGELOG.md
+          bash .github/scripts/pack-types.sh "$archive"
           echo "archive=$archive" >> "$GITHUB_OUTPUT"
       - uses: Braden1996/sergeant-releases/actions/release-woof@v0.27.1 # zizmor: ignore[unpinned-uses]
         with:
