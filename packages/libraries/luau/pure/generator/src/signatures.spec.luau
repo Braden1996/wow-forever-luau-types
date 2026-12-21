@@ -4,7 +4,7 @@
 
 local ApiDocs = require("./apidocs")
 local Decls = require("./luacats/decls")
-local SpecCase = require("./spec-case")
+local SpecCase = require("./testing/spec-case")
 local Common = require("./stages/common")
 local Signatures = require("./stages/signatures")
 local TypeExpr = require("./typeexpr")

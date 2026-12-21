@@ -8,14 +8,12 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
-import { Checker } from "luau-web-checker";
+import type { Checker } from "luau-web-checker";
 
-import { findRepoRoot, readDefinitionsSource } from "../api/load.ts";
-import { readDisabledGlobals } from "./build-checker.ts";
+import { findRepoRoot } from "../api/load.ts";
+import { createAddonChecker } from "./build-checker.ts";
 
 const root = findRepoRoot();
-const definitions = readDefinitionsSource(root);
-const disabledGlobals = readDisabledGlobals(root);
 const read = (path: string): string => readFileSync(path, "utf8").replaceAll("\r\n", "\n");
 
 // Loading the 1.7 MB definitions takes a few seconds per checker.
@@ -34,11 +32,12 @@ function luauFiles(dir: string): string[] {
 }
 
 function create(addonDefinitions: readonly string[]): Promise<Checker> {
-  const sources: Record<string, string> = { "@wow": definitions };
+  const sources: Record<string, string> = {};
   for (const [index, file] of addonDefinitions.entries()) {
     sources[`@addon${String(index + 1)}`] = read(file);
   }
-  return Checker.create({ definitions: sources, disabledGlobals });
+  // Match luau-lsp: samples opt into strict mode with their own --!strict directive.
+  return createAddonChecker(root, sources, false);
 }
 
 const passDirs = ["tests/pass", "templates"].flatMap((parent) =>

@@ -3,7 +3,7 @@
 
 local ApiDocs = require("./apidocs")
 local Decls = require("./luacats/decls")
-local SpecCase = require("./spec-case")
+local SpecCase = require("./testing/spec-case")
 local Shapes = require("./stages/shapes")
 local TypeExpr = require("./typeexpr")
 

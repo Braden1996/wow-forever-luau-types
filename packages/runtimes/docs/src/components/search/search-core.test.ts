@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import type { SearchEntry, SearchKind } from "../../lib/api/indexes.ts";
-import { scoreName, searchSymbols } from "./search-core.ts";
+import { searchSymbols } from "./search-core.ts";
 
 const entries: SearchEntry[] = [
   ["C_QuestLog", "namespace", "/api/namespaces/C_QuestLog/", 0],
@@ -13,21 +13,32 @@ const entries: SearchEntry[] = [
   ["PLAYER_LEVEL_UP", "event", "/api/events/PLAYER_LEVEL_UP/", 0],
 ];
 
-describe("scoreName", () => {
-  test("ranks exact over prefix over substring over subsequence", () => {
-    const exact = scoreName("C_QuestLog.GetInfo", "getinfo");
-    const prefix = scoreName("C_QuestLog.GetInfoForQuest", "getinfo");
-    const substring = scoreName("PLAYER_LEVEL_UP", "level");
-    const subsequence = scoreName("PLAYER_LEVEL_UP", "plu");
-    expect(exact).toBeGreaterThan(prefix);
-    expect(prefix).toBeGreaterThan(substring);
-    expect(substring).toBeGreaterThan(subsequence);
-    expect(subsequence).toBeGreaterThan(0);
-    expect(scoreName("QuestInfo", "zzz")).toBe(0);
-  });
-});
-
 describe("searchSymbols", () => {
+  test("ranks exact leaves above prefixes, substrings and subsequences and omits misses", () => {
+    const names = ["GetName", "GetQuestInfo", "TryGetInfo", "GetInfoForQuest", "GetInfo"];
+    const methods: SearchEntry[] = names.map((name) => [
+      `C_QuestLog.${name}`,
+      "function",
+      `/api/namespaces/C_QuestLog/#${name}`,
+      0,
+    ]);
+    const hits = searchSymbols(methods, " GetInfo ", undefined);
+    expect(hits.map((hit) => hit.entry[0])).toEqual([
+      "C_QuestLog.GetInfo",
+      "C_QuestLog.GetInfoForQuest",
+      "C_QuestLog.TryGetInfo",
+      "C_QuestLog.GetQuestInfo",
+    ]);
+    const scores = hits.map((hit) => hit.score);
+    expect(new Set(scores).size).toBe(4);
+    expect(Math.min(...scores)).toBeGreaterThan(0);
+    expect(searchSymbols(entries, "zzz", undefined)).toEqual([]);
+  });
+
+  test("finds events by initials", () => {
+    expect(searchSymbols(entries, "plu", undefined).map((hit) => hit.entry[0])).toEqual(["PLAYER_LEVEL_UP"]);
+  });
+
   test("finds a namespace member by its leaf name", () => {
     expect(searchSymbols(entries, "GetInfo", undefined)[0]?.entry[0]).toBe("C_QuestLog.GetInfo");
   });

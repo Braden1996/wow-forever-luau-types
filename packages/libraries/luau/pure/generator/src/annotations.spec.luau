@@ -2,7 +2,7 @@
 -- LuaCATS annotation files read into declarations (luacats/file.luau and its tags and statements).
 
 local File = require("./luacats/file")
-local SpecCase = require("./spec-case")
+local SpecCase = require("./testing/spec-case")
 local TypeExpr = require("./typeexpr")
 
 local function resolve(name: string, _args: { TypeExpr.Type }): string

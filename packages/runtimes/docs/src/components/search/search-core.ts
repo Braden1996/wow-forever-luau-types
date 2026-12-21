@@ -40,7 +40,7 @@ function isSubsequence(needle: string, haystack: string): boolean {
 }
 
 /** Scores one name against a lower-cased query; 0 means no match. */
-export function scoreName(name: string, query: string): number {
+function scoreName(name: string, query: string): number {
   const lower = name.toLowerCase();
   const tail = leaf(lower);
   if (lower === query || tail === query) {

@@ -1,7 +1,7 @@
 --!strict
 -- Helper converting JSON-compared unit cases into Sergeant spec entries (`{ name, run }`).
 
-local Json = require("./json")
+local Json = require("../json")
 
 export type Case = { name: string, run: () -> (unknown, unknown) }
 export type Spec = { name: string, run: () -> () }

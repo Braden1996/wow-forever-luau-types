@@ -1,7 +1,7 @@
 --!strict
 -- LuaCATS type expressions in, Luau types out (luacats/typeparse.luau and print.luau).
 
-local SpecCase = require("./spec-case")
+local SpecCase = require("./testing/spec-case")
 local TypeExpr = require("./typeexpr")
 local TypeParse = require("./luacats/typeparse")
 

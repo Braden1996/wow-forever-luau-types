@@ -6,15 +6,30 @@
 // HoverCards island opens the same card as the API reference's links; everything else keeps the plugin's
 // `data-luau-type` and `data-luau-error`, which HoverCards renders too (so the plugin's own tooltips are off).
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import type { ExpressiveCodePlugin } from "@astrojs/starlight/expressive-code";
-import type { Hover } from "luau-web-checker";
+import type { Checker, Hover } from "luau-web-checker";
 import type { HoverLink } from "luau-web-checker/expressive-code";
 import { pluginLuauTypes } from "luau-web-checker/expressive-code";
 
 import type { Catalog } from "../api/catalog.ts";
-import { loadCatalog } from "../api/load.ts";
+import { findRepoRoot, loadCatalog } from "../api/load.ts";
 import { apiPaths } from "../api/paths.ts";
-import { buildChecker } from "./build-checker.ts";
+import { createAddonChecker } from "./build-checker.ts";
+
+// Loading the WoW definitions takes several seconds. Share one strict checker across all guide examples.
+let shared: Promise<Checker> | undefined;
+
+function buildChecker(): Promise<Checker> {
+  if (!shared) {
+    const root = findRepoRoot();
+    const example = join(root, "packages", "runtimes", "docs", "src", "lib", "luau", "example-addon.d.luau");
+    shared = createAddonChecker(root, { "@example": readFileSync(example, "utf8") }, true);
+  }
+  return shared;
+}
 
 interface SymbolLink {
   readonly path: string;

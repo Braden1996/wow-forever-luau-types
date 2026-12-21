@@ -2,7 +2,7 @@
 -- BlizzardInterfaceResources dumps (resources.luau).
 
 local Resources = require("./resources")
-local SpecCase = require("./spec-case")
+local SpecCase = require("./testing/spec-case")
 
 local GLOBAL_API = 'local GlobalAPI = {\n\t"CreateFrame",\n\t"C_Timer.After",\n}\n\n'
 	.. 'local LuaAPI = {\n\t"strsplit",\n}\n\nreturn {GlobalAPI, LuaAPI}\n'

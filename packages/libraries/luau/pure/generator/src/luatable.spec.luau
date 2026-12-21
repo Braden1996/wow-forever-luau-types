@@ -2,7 +2,7 @@
 -- Lua table literals read as data (luatable.luau).
 
 local LuaTable = require("./luatable")
-local SpecCase = require("./spec-case")
+local SpecCase = require("./testing/spec-case")
 
 local function parse(text: string): unknown
 	local ok, result = pcall(LuaTable.parseTableText, text)
