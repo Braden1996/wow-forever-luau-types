@@ -386,13 +386,4 @@ function TypeParse.parsePrefix(text: string): (Type?, string)
 	return t, string.sub(text, s.pos)
 end
 
--- Parses a whole type expression; nil if it is not one (or has text after it).
-function TypeParse.parse(text: string): Type?
-	local t, rest = TypeParse.parsePrefix(text)
-	if t == nil or string.match(rest, "^%s*$") == nil then
-		return nil
-	end
-	return t
-end
-
 return TypeParse

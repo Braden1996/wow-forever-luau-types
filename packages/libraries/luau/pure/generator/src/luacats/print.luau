@@ -36,7 +36,7 @@ local RESERVED = {
 }
 Printer.RESERVED = RESERVED
 
-function Printer.paramName(name: string): string
+local function paramName(name: string): string
 	if name == "..." then
 		return name
 	end
@@ -240,7 +240,7 @@ function Printer.printParam(p: Param, resolve: Resolver, labelled: boolean, decl
 		t = wrap(t) .. "?"
 	end
 	if labelled then
-		return Printer.paramName(p.name) .. ": " .. t
+		return paramName(p.name) .. ": " .. t
 	end
 	return t
 end

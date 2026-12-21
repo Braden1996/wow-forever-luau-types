@@ -3,13 +3,14 @@
 
 local SpecCase = require("./spec-case")
 local TypeExpr = require("./typeexpr")
+local TypeParse = require("./luacats/typeparse")
 
 local function resolve(name: string, _args: { TypeExpr.Type }): string
 	return name
 end
 
 local function convert(text: string): { string }
-	local t, rest = TypeExpr.parsePrefix(text)
+	local t, rest = TypeParse.parsePrefix(text)
 	return { if t then TypeExpr.print(t, resolve) else "nil", rest }
 end
 
@@ -30,6 +31,7 @@ local cases: { SpecCase.Case } = {
 	),
 	case("table<string, fun(a: number): string>|nil", "{ [string]: (a: number) -> string }?"),
 	case("fun(a: string): (boolean", "nil", "fun(a: string): (boolean"),
+	case("fun(end: string): boolean", "(end_: string) -> boolean"),
 	case("fun(...: string): ...number", "(...string) -> (...number)"),
 	case("fun(): string, ...", "() -> (string, ...any)"),
 	case(

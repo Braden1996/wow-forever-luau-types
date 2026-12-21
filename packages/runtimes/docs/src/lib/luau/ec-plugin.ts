@@ -22,7 +22,7 @@ interface SymbolLink {
 }
 
 /** The API page and hover card for an identifier, when the reference has one. */
-export function symbolLink(catalog: Catalog, hover: Hover, previous: Hover | undefined): SymbolLink | undefined {
+function symbolLink(catalog: Catalog, hover: Hover, previous: Hover | undefined): SymbolLink | undefined {
   switch (hover.kind) {
     case "global": {
       if (catalog.namespaces.has(hover.name)) {

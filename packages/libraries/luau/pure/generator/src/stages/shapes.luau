@@ -63,7 +63,6 @@ export type Lens = {
 local Shapes = {}
 
 Shapes.PROTECTED = ApiDocs.PROTECTED
-Shapes.WRAPPABLE = { maybe = true, record = true } :: { [Kind]: boolean }
 
 local function strip(t: Type): Type
 	return if t.kind == "optional" then t.inner else t
