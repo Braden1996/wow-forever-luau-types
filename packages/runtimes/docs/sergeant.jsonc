@@ -2,6 +2,15 @@
   "name": "@wow-forever-luau-types/docs",
   "kind": "astro:app",
   "reads": ["definitions/**", "README.md", "CHANGELOG.md"],
+  "check": {
+    "astro-types": {
+      "description": "Type-check Astro templates and TypeScript",
+      "run": ["bun", "run", "typecheck"],
+      "cache": false,
+      "inputs": ["**", "//tsconfig.base.json", "//definitions/**"],
+      "tools": ["bun", "node"],
+    },
+  },
   "test": {
     "reads": ["definitions/**", "tests/pass/**", "tests/fail/**", "templates/addon/**"],
   },

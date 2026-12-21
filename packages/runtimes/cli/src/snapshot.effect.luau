@@ -19,7 +19,8 @@ local TextFile = require("./textfile")
 
 local update = table.find(process.args, "--update") ~= nil
 local ROOT = "tests/snapshots"
-local PROBE_DIR = ".upstream/snapshot-probes" -- ignored by git, like the upstream cache
+-- Sergeant gives each isolated check a writable temporary directory.
+local PROBE_DIR = (if process.env.SGT_OUT then process.env.TMPDIR else ".upstream") .. "/snapshot-probes"
 
 local function readDir(dir: string): { { name: string, source: string } }
 	if not fs.isDir(dir) then
@@ -71,8 +72,7 @@ for _, case in cases do
 			end
 		end
 	end
-	-- The expected definitions must be valid for luau-lsp. The probe lives in the ignored .upstream/ cache,
-	-- never in the tracked case folders; stdin is empty so luau-lsp cannot wait on the caller's console.
+	-- Check the definitions with a probe outside the tracked cases. Empty stdin keeps luau-lsp noninteractive.
 	fs.writeDir(PROBE_DIR)
 	local probe = PROBE_DIR .. "/" .. case .. ".luau"
 	fs.writeFile(probe, "--!strict\nlocal _ = 1\n")

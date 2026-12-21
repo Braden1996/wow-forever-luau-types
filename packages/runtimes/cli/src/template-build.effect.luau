@@ -17,7 +17,8 @@ local fs = require("@lune/fs")
 local process = require("@lune/process")
 local serde = require("@lune/serde")
 
-local OUT = ".upstream/template-build" -- ignored by git, like the upstream cache
+local SGT = process.env.SGT_EXECUTABLE or "sgt"
+local OUT = (process.env.SGT_CHECK_TMP or ".upstream") .. "/template-build"
 
 -- Lua 5.1, as WoW runs it. Only standard-library misuse matters here; WoW's own globals are not in this std.
 local SELENE_CONFIG = 'std = "lua51"\n\n[lints]\nundefined_variable = "allow"\n'
@@ -176,7 +177,7 @@ for _, name in templates do
 			fs.move(file, out .. "/compiled/" .. chunk .. ".effect.lua")
 		end
 
-		local linted = process.exec("sgt", { "--no-daemon", "--json", "lint", "compiled" }, { cwd = out, stdin = "" })
+		local linted = process.exec(SGT, { "--no-daemon", "--json", "lint", "compiled" }, { cwd = out, stdin = "" })
 		local reported = false
 		for line in string.gmatch(linted.stdout, "[^\r\n]+") do
 			local record = serde.decode("json", line) :: { file: string?, severity: string?, message: string? }
