@@ -111,7 +111,7 @@
   "luau": {
     "target": "luau",
     "runtime": "lune",
-    "forbidLuauStdlib": false,
-    "strictLints": false,
+    "forbidLuauStdlib": true,
+    "strictLints": true,
   },
 }
