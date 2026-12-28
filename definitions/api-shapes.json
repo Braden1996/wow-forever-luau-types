@@ -10884,6 +10884,24 @@
         }
       ]
     },
+    "C_BattleNet.IsGameAccountOnSameRealm": {
+      "kind": "value",
+      "parameters": [
+        [
+          {
+            "name": "id",
+            "type": "number"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "name": "isOnSameRealm",
+          "nilable": false,
+          "type": "boolean"
+        }
+      ]
+    },
     "C_BattleNet.SearchFriends": {
       "absent": [
         "HasRestrictions"
@@ -46430,6 +46448,19 @@
         }
       ]
     },
+    "C_Mail.IsCODEnabled": {
+      "kind": "value",
+      "parameters": [
+        []
+      ],
+      "results": [
+        {
+          "name": "isCODEnabled",
+          "nilable": false,
+          "type": "boolean"
+        }
+      ]
+    },
     "C_Mail.IsCommandPending": {
       "kind": "value",
       "parameters": [
@@ -49803,9 +49834,15 @@
       ]
     },
     "C_Navigation.GetDistance": {
-      "kind": "value",
+      "absent": [
+        "RequiresPlayerPositionAccess"
+      ],
+      "kind": "maybe",
       "parameters": [
         []
+      ],
+      "predicates": [
+        "RequiresPlayerPositionAccess"
       ],
       "results": [
         {
@@ -104601,6 +104638,9 @@
     "GetTalentLink": {
       "kind": "untyped"
     },
+    "GetTalentMicroButton": {
+      "kind": "untyped"
+    },
     "GetTalentTierInfo": {
       "booleanFirst": true,
       "kind": "record",
@@ -108938,6 +108978,9 @@
     "IsSpellValidForPendingGlyph": {
       "kind": "untyped"
     },
+    "IsStarterTalentTutorialEnabled": {
+      "kind": "untyped"
+    },
     "IsStealthed": {
       "kind": "value",
       "parameters": [
@@ -108995,6 +109038,9 @@
           "type": "boolean"
         }
       ]
+    },
+    "IsTalentTutorialEnabled": {
+      "kind": "untyped"
     },
     "IsTargetLoose": {
       "kind": "value",
@@ -110421,6 +110467,9 @@
       "kind": "untyped"
     },
     "MainMenuMicroButton_GetAlertPriority": {
+      "kind": "untyped"
+    },
+    "MainMenuMicroButton_GetPlayerSpellsAlertButtons": {
       "kind": "untyped"
     },
     "MainMenuMicroButton_HideAlert": {
