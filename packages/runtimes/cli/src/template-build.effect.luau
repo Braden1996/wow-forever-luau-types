@@ -10,7 +10,7 @@
 --   * no output `for ... in <expr> do` iterates a table directly (Luau's generalized iteration parses as Lua 5.1
 --     but fails in WoW): the iterator must be a call such as `pairs(t)` or an explicit `f, s, var` list;
 --   * Sergeant, with the plain Lua 5.1 standard library, finds no Luau-only library call (`table.clone`,
---     `table.find`, `string.split`, ...) in the output. Undefined globals are allowed: WoW provides its own.
+--     `table.find`, `string.split`, ...) in the output. Only the template's declared host globals are available.
 -- Run with `lune run packages/runtimes/cli/src/template-build.effect.luau`; darklua and Sergeant must be on PATH.
 
 local fs = require("@lune/fs")
@@ -20,8 +20,16 @@ local serde = require("@lune/serde")
 local SGT = process.env.SGT_EXECUTABLE or "sgt"
 local OUT = (process.env.SGT_CHECK_TMP or ".upstream") .. "/template-build"
 
--- Lua 5.1, as WoW runs it. Only standard-library misuse matters here; WoW's own globals are not in this std.
-local SELENE_CONFIG = 'std = "lua51"\n\n[lints]\nundefined_variable = "allow"\n'
+-- Keep typo detection on in the compiled Lua. WoW provides four globals used by the template
+-- and restores MyAddonDB from its SavedVariables declaration.
+local ADDON_GLOBALS = [[
+[globals]
+C_AddOns = { any = true }
+CreateFrame = { any = true }
+DEFAULT_CHAT_FRAME = { any = true }
+format = { any = true }
+MyAddonDB = { any = true }
+]]
 
 local function luaFiles(dir: string): { string }
 	local out = {}
@@ -87,12 +95,12 @@ end
 -- The files the `build` task in the template's mise.toml compiles, as `File`, sorted.
 local function buildTaskFiles(dir: string, fail: (string) -> ()): { string }
 	local path = dir .. "/mise.toml"
-	local decoded: any = serde.decode("toml", fs.readFile(path))
+	local decoded = serde.decode("toml", fs.readFile(path)) :: { tasks: { build: { run: unknown }? }? }
 	local build = decoded.tasks and decoded.tasks.build
 	local run: unknown = if type(build) == "table" then build.run else nil
 	local commands: { unknown } = if type(run) == "string"
 		then { run }
-		elseif type(run) == "table" then run :: any
+		elseif type(run) == "table" then run :: { unknown }
 		else {}
 	local files = {}
 	for _, command in commands do
@@ -170,7 +178,8 @@ for _, name in templates do
 	end
 	if #files > 0 then
 		fs.writeFile(out .. "/sergeant.jsonc", '{"plugins":["luau"],"packages":["compiled"]}')
-		fs.writeFile(out .. "/selene.toml", SELENE_CONFIG)
+		fs.writeFile(out .. "/selene.toml", 'std = "lua51+addon"\n')
+		fs.writeFile(out .. "/addon.toml", ADDON_GLOBALS)
 		fs.writeDir(out .. "/compiled")
 		for _, file in files do
 			local chunk = string.match(file, "([^/]+)%.lua$") :: string

@@ -12,6 +12,7 @@
     },
   },
   "test": {
-    "reads": ["definitions/**", "tests/pass/**", "tests/fail/**", "templates/addon/**"],
+    // The agreement tests enumerate these directories, including newly added examples.
+    "reads": ["//definitions", "//tests/pass", "//tests/fail", "//templates"],
   },
 }

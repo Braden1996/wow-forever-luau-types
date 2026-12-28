@@ -33,7 +33,7 @@ function toEntry(value: unknown): SearchEntry | undefined {
 
 let searchIndex: Promise<SearchEntry[]> | undefined;
 
-export function loadSearchIndex(): Promise<SearchEntry[]> {
+export async function loadSearchIndex(): Promise<SearchEntry[]> {
   searchIndex ??= fetch(withBase("/api/search.json"))
     .then(async (response) => {
       if (!response.ok) {
@@ -49,7 +49,8 @@ export function loadSearchIndex(): Promise<SearchEntry[]> {
       searchIndex = undefined;
       throw error instanceof Error ? error : new Error(String(error));
     });
-  return searchIndex;
+  const entries = await searchIndex;
+  return entries;
 }
 
 export interface CardData {

@@ -26,32 +26,34 @@ concurrency:
 
 jobs:
   build:
+    name: build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           seal-sysctl: true
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
-          woof-version: v0.3.6
+          woof-version: v0.3.7
       - uses: ./.github/actions/setup-workspace # zizmor: ignore[self-repository]
       - name: Install workspace dependencies
         run: sgt --no-daemon install --frozen
-      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           unit: packages/runtimes/docs
 
   deploy:
+    name: deploy
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      pages: write
-      id-token: write
+      pages: write # Publish the built documentation to GitHub Pages.
+      id-token: write # Authenticate the Pages deployment with OIDC.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

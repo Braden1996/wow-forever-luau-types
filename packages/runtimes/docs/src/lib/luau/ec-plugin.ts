@@ -22,13 +22,14 @@ import { createAddonChecker } from "./build-checker.ts";
 // Loading the WoW definitions takes several seconds. Share one strict checker across all guide examples.
 let shared: Promise<Checker> | undefined;
 
-function buildChecker(): Promise<Checker> {
+async function buildChecker(): Promise<Checker> {
   if (!shared) {
     const root = findRepoRoot();
     const example = join(root, "packages", "runtimes", "docs", "src", "lib", "luau", "example-addon.d.luau");
     shared = createAddonChecker(root, { "@example": readFileSync(example, "utf8") }, true);
   }
-  return shared;
+  const checker = await shared;
+  return checker;
 }
 
 interface SymbolLink {
@@ -68,6 +69,8 @@ function symbolLink(catalog: Catalog, hover: Hover, previous: Hover | undefined)
     }
     case "local":
       return undefined;
+    default:
+      throw new Error("Unknown Luau hover kind");
   }
 }
 

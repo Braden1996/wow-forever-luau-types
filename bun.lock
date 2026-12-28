@@ -5,15 +5,15 @@
     "": {
       "name": "wow-forever-luau-types",
       "devDependencies": {
-        "@astrojs/markdown-satteri": "0.4.10",
-        "@sgt-build/oxlint-config": "0.27.0",
-        "@sgt-build/oxlint-config-react": "0.27.0",
-        "@sgt-build/tsconfig": "0.27.0",
+        "@sgt-build/oxlint-config": "0.34.1",
+        "@sgt-build/oxlint-config-react": "0.34.1",
+        "@sgt-build/syncpack-config": "0.34.1",
+        "@sgt-build/tsconfig": "0.34.1",
         "@types/node": "catalog:",
         "oxlint": "1.95.0",
         "oxlint-tsgolint": "7.0.2009",
-        "satteri": "0.10.5",
         "sharp": "0.35.5",
+        "syncpack": "15.5.0",
         "typescript": "6.0.3",
       },
     },
@@ -21,12 +21,14 @@
       "name": "@wow-forever-luau-types/docs",
       "version": "0.0.0",
       "dependencies": {
+        "@astrojs/markdown-satteri": "catalog:",
         "@astrojs/react": "catalog:",
         "@astrojs/starlight": "catalog:",
         "astro": "catalog:",
         "luau-web-checker": "catalog:",
         "react": "catalog:",
         "react-dom": "catalog:",
+        "satteri": "catalog:",
         "starlight-warcraft": "catalog:",
       },
       "devDependencies": {
@@ -40,6 +42,7 @@
   },
   "catalog": {
     "@astrojs/check": "0.9.12",
+    "@astrojs/markdown-satteri": "0.4.10",
     "@astrojs/react": "7.1.9",
     "@astrojs/starlight": "0.43.1",
     "@types/bun": "1.4.4",
@@ -47,10 +50,11 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "astro": "7.4.12",
-    "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.1/luau-web-checker-0.4.1.tgz",
+    "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.2/luau-web-checker-0.4.2.tgz",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "starlight-warcraft": "0.2.1",
+    "satteri": "0.10.5",
+    "starlight-warcraft": "0.2.2",
   },
   "packages": {
     "@astrojs/astro2tsx": ["@astrojs/astro2tsx@0.1.5", "", { "dependencies": { "@emnapi/core": "1.11.3", "@emnapi/runtime": "1.11.3", "@napi-rs/wasm-runtime": "1.2.4" } }, "sha512-nr5F1A+mQK5jJifwVNMXrfEDd9cGT+cZfG2+ceMYqubuAdHsr6dX0wzEF1m+zaajqyYyS7XaHDK2Y5x1AzTzmA=="],
@@ -341,11 +345,13 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
 
-    "@sgt-build/oxlint-config": ["@sgt-build/oxlint-config@0.27.0", "", { "peerDependencies": { "oxlint": ">=1.0.0", "oxlint-tsgolint": ">=0.16.0" } }, "sha512-YW+UkSm27HfRH59Ib0dXc0ZZESlB5+IGWpH4+fIaqmVZv8haEQpo8/yFDMn9mQAJyleQXt1nsguP499RpSj4Xg=="],
+    "@sgt-build/oxlint-config": ["@sgt-build/oxlint-config@0.34.1", "", { "peerDependencies": { "oxlint": ">=1.0.0", "oxlint-tsgolint": ">=0.16.0" } }, "sha512-Zt09cZECpSpqk55/34i5L4zISlPq51rJmmgNMNY+DDe70v+jkRmHQJdmL0lprstvLwjteQFKl7guOs8KI4zrKQ=="],
 
-    "@sgt-build/oxlint-config-react": ["@sgt-build/oxlint-config-react@0.27.0", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.27.0" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-dvYkdNYw4ScN0jMHOrJ2MvEFqubHO62sGvX58+4kIhsp1hUG2y4WLwMfZMh6ZDvEiSOhhqM5Iw4nkmRKLraVMQ=="],
+    "@sgt-build/oxlint-config-react": ["@sgt-build/oxlint-config-react@0.34.1", "", { "dependencies": { "@sgt-build/oxlint-config": "^0.34.1" }, "peerDependencies": { "oxlint": ">=1.0.0" } }, "sha512-5cDjYqI5CC3mqDSeQl1fzqnn1bRCvHeysTs1Ug24acDzVvp0WjTwPscT6vqPNm0wVvEjruFdbjTkYHjhh/OgZg=="],
 
-    "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.27.0", "", {}, "sha512-/UBegNdssbFRL2JaGCr1oY3tNW6ndINsMgWJ3p2DYAK3ryRLGnGnjFA1bY8VZCKP7/2Kmixp9TuDMFY1tuTIgA=="],
+    "@sgt-build/syncpack-config": ["@sgt-build/syncpack-config@0.34.1", "", { "peerDependencies": { "syncpack": ">=14.0.0-alpha.0" } }, "sha512-N0wqevYIGsblPGJZ5+8nrPCSK5ieTXHZCD2NdLiSaO1UCq4sEbca7XtJmqtAY0m6ZqtrgEjBxoNk7ECnQkmoeg=="],
+
+    "@sgt-build/tsconfig": ["@sgt-build/tsconfig@0.34.1", "", {}, "sha512-KbxAMwryKShcAQd6xWgLA7oVynzbuNFlTJ+rQ/ir9NaJR834w62DCovF/FFeQGV+8IJOwGgIa9VBnNAwowtxgw=="],
 
     "@shikijs/core": ["@shikijs/core@4.6.0", "", { "dependencies": { "@shikijs/primitive": "4.6.0", "@shikijs/types": "4.6.0", "@shikijs/vscode-textmate": "^10.1.0", "@types/hast": "^3.0.5", "hast-util-to-html": "^9.0.6" } }, "sha512-bfd4OKgvoyXYiYmMRuleA656P4V7M/Du9lcTl38Ngm6KszMj7bq4J1IGZwSYR4c95Tv5UQALtYNWUwaI9UT3xw=="],
 
@@ -651,7 +657,7 @@
 
     "lru-cache": ["lru-cache@11.5.3", "", {}, "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg=="],
 
-    "luau-web-checker": ["luau-web-checker@https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.1/luau-web-checker-0.4.1.tgz", { "peerDependencies": { "@expressive-code/core": ">=0.40.0 <1" }, "optionalPeers": ["@expressive-code/core"] }, "sha512-YOYgxRY5yt2qMCaH9mmSrMGugB53qlNOV5itEcq6hiacSZS76/AHTS9mddwPA5oILud3Ubd6YKzJIEWxZ7H/PA=="],
+    "luau-web-checker": ["luau-web-checker@https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.2/luau-web-checker-0.4.2.tgz", { "peerDependencies": { "@expressive-code/core": ">=0.40.0 <1" }, "optionalPeers": ["@expressive-code/core"] }, "sha512-UWo1Q23uMF0CPmUAL8vmCEahTgKIzjIDC3HpayVpD9gUdFkndVnfKl/As2uCfraPtogblmqODqFWC8Cust2Wrg=="],
 
     "magic-string": ["magic-string@1.4.5", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.6.0" } }, "sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w=="],
 
@@ -835,7 +841,7 @@
 
     "space-separated-tokens": ["space-separated-tokens@2.0.2", "", {}, "sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q=="],
 
-    "starlight-warcraft": ["starlight-warcraft@0.2.1", "", { "dependencies": { "@fontsource/cinzel": "5.3.0", "@radix-ui/react-slot": "1.5.0" }, "peerDependencies": { "@astrojs/starlight": ">=0.43.0", "react": ">=19.0.0" }, "optionalPeers": ["@astrojs/starlight", "react"] }, "sha512-vULxY/Ob00x4ntkhPLFPrczNWtzh1PYk2fVWomqor7MoNaE5cWAYyMYrTb/AoLCqErDgMWeBMItsux91+bkUvg=="],
+    "starlight-warcraft": ["starlight-warcraft@0.2.2", "", { "dependencies": { "@fontsource/cinzel": "5.3.0", "@radix-ui/react-slot": "1.5.0" }, "peerDependencies": { "@astrojs/starlight": ">=0.43.0", "react": ">=19.0.0" }, "optionalPeers": ["@astrojs/starlight", "react"] }, "sha512-FgDIAMZBHc441By+x5bN90avFcw01qlTfHHaRD6yXpm0ErDC9B11lXhV6+IREFK08CG669wBDw+8mhv8n3M1Cw=="],
 
     "std-env": ["std-env@4.3.0", "", {}, "sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag=="],
 
@@ -846,6 +852,24 @@
     "strip-ansi": ["strip-ansi@7.2.0", "", { "dependencies": { "ansi-regex": "^6.2.2" } }, "sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w=="],
 
     "svgo": ["svgo@4.1.0", "", { "dependencies": { "commander": "^11.1.0", "css-select": "^6.0.0", "css-tree": "^3.0.1", "css-what": "^7.0.0", "csso": "^5.0.5", "picocolors": "^1.1.1", "sax": "1.6.1" }, "bin": { "svgo": "bin/svgo.js" } }, "sha512-bkxnTg1kSU0guhIBmibA6UUhrQmPVA1XsQLN+ylCd+UWzbnLkySOcXpyk1mrl05f+pcaCx2eHb+sp6BgMZWX+Q=="],
+
+    "syncpack": ["syncpack@15.5.0", "", { "optionalDependencies": { "syncpack-darwin-arm64": "15.5.0", "syncpack-darwin-x64": "15.5.0", "syncpack-linux-arm64": "15.5.0", "syncpack-linux-arm64-musl": "15.5.0", "syncpack-linux-x64": "15.5.0", "syncpack-linux-x64-musl": "15.5.0", "syncpack-windows-arm64": "15.5.0", "syncpack-windows-x64": "15.5.0" }, "bin": { "syncpack": "index.cjs" } }, "sha512-MY/C9igDaHaPTEgs7vwkSlNO/MwetMcGv7KaEnloxs58gMWTKEhJhtk7YQVS21CWqq/y5SSvwcSo1RDHrn1c3w=="],
+
+    "syncpack-darwin-arm64": ["syncpack-darwin-arm64@15.5.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-HIOoruMM93lrCxQZaSrpGmWabdGaOzc85/FwzpRl9JgfWlYFiHFTguguJSsLijhyFW44vPOrRddO83TcS7mX8w=="],
+
+    "syncpack-darwin-x64": ["syncpack-darwin-x64@15.5.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-YTfvhrmuCc0jZUVadr42cQ+qez/anYcLZJ5f8g46Tgb+2tsZN9bQG3pgh5yhUeCUTb6kdt8wbckszRI2PneIKQ=="],
+
+    "syncpack-linux-arm64": ["syncpack-linux-arm64@15.5.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-QTPKIkWSJDhWEMz20qVOJBEB8+sYCa5FQKEH1G+fEr3E93cSiDcD+jUM02cwfj5X6mky7EXdV/UoNyRsl6m7MA=="],
+
+    "syncpack-linux-arm64-musl": ["syncpack-linux-arm64-musl@15.5.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-0U5FXV1zpS7l6RgozKlwrQxU3atqzUSNYvjxAsm/qqPfQGRzc1YhwMub6Uf094v4Z67meEl1LXa+6I2k1EzDxA=="],
+
+    "syncpack-linux-x64": ["syncpack-linux-x64@15.5.0", "", { "os": "linux", "cpu": "x64" }, "sha512-mAT6tTgebjJrOiakzBJgdRNHxTNGwgyopY4BidUzZqe04RXaGEZ9ByS4eWXqIG8+n0dLWYxnebonUbXovZSnkw=="],
+
+    "syncpack-linux-x64-musl": ["syncpack-linux-x64-musl@15.5.0", "", { "os": "linux", "cpu": "x64" }, "sha512-Y/RfutD8asb5muHNzHzkYtZopDgU9iRplPb0fItu+7Ut+MG2JZmgGb4I1+EOQ9ckziFlMwY7DTVObACt4nzOIg=="],
+
+    "syncpack-windows-arm64": ["syncpack-windows-arm64@15.5.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-HO6rhJJ47l2IoyF7QGsQxyfJciEGZ2pSRaKDp8VkwsTBF8Io+c4CkeUBTd4MaOuKee3dlWVtad4xjjZHQ6hkdw=="],
+
+    "syncpack-windows-x64": ["syncpack-windows-x64@15.5.0", "", { "os": "win32", "cpu": "x64" }, "sha512-2nKy7ZSlz57YlgWCyMeQj1I7/gVRTog1np8Pc1YoRPYS7zl4JKdhdzRSXezqVpga0nY//s+5SUdVa8EwPmfcBg=="],
 
     "tiny-inflate": ["tiny-inflate@1.0.3", "", {}, "sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw=="],
 

@@ -4,26 +4,56 @@
     "ts",
     "bun",
     "oxlint",
+    "syncpack",
     "astro",
     "luau",
     "lune",
     "woof",
     "wow",
     "actionlint",
+    "shellcheck",
     "zizmor",
     "lychee",
     "secrets",
   ],
-  "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+  "workspace": {
+    "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+    "outside": [
+      {
+        "files": ["tests/pass/sample-addon/*.luau", "tests/fail/*.luau", "templates/addon/src/*.luau"],
+        "reason": "check.samples type-checks the addon and template with WoW definitions and compares each negative sample with its expected diagnostics.",
+      },
+      {
+        "files": ["templates/addon/.lune/types.luau"],
+        "reason": "check.template-tools type-checks the template installer with its own Lune aliases without running the download.",
+      },
+    ],
+  },
+  "lint": { "warnings": "error" },
+  "typescript": { "typeAwareLint": true },
   "unused": {
     "enabled": true,
-    "rules": { "testOnly": "error", "devOnly": "error" },
-  },
-  "cache": {
-    "untrackable": "degrade",
+    // Starlight loads its overrides by path from astro.config.ts.
+    "entries": [
+      "packages/runtimes/docs/src/components/starlight/footer.astro",
+      "packages/runtimes/docs/src/components/starlight/search.astro",
+      // The guides import Sym from MDX.
+      "packages/runtimes/docs/src/components/api/sym.astro",
+    ],
+    "rules": {
+      "dependencies": "error",
+      "units": "error",
+      "testOnly": "error",
+      "devOnly": "error",
+      "declarations": "error",
+      "members": "error",
+      "subsystems": "error",
+    },
   },
   "boundaries": {
     "noUnitCycles": true,
+    "enforcePublishable": true,
+    "layers": [["@wow-forever-luau-types/generator"], ["@wow-forever-luau-types/cli", "@wow-forever-luau-types/docs"]],
   },
   "check": {
     "samples": {
@@ -57,6 +87,14 @@
       "run": ["lune", "run", "packages/runtimes/cli/src/coverage-diff.effect.luau"],
       "passThroughEnv": ["CI", "COVERAGE_BASE", "GITHUB_STEP_SUMMARY"],
       "tools": ["lune", "git"],
+    },
+    "template-tools": {
+      "description": "Type-check the standalone Lune installer shipped in the addon template",
+      // The template resolves @lune via the versioned home directory populated by lune setup.
+      "mode": "live",
+      "run": ["lune", "run", "packages/runtimes/cli/src/template-tools.effect.luau"],
+      "passThroughEnv": ["HOME", "USERPROFILE"],
+      "tools": ["luau-lsp", "lune"],
     },
     "template-build": {
       "description": "Verify the addon template's Lua 5.1 output and TOC",
@@ -111,7 +149,7 @@
   "luau": {
     "target": "luau",
     "runtime": "lune",
-    "forbidLuauStdlib": false,
-    "strictLints": false,
+    "forbidLuauStdlib": true,
+    "strictLints": true,
   },
 }

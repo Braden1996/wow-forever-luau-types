@@ -9,6 +9,7 @@
     ],
     "catalog": {
       "@astrojs/check": "0.9.12",
+      "@astrojs/markdown-satteri": "0.4.10",
       "@astrojs/react": "7.1.9",
       "@astrojs/starlight": "0.43.1",
       "@types/bun": "1.4.4",
@@ -16,22 +17,23 @@
       "@types/react": "19.3.0",
       "@types/react-dom": "19.3.0",
       "astro": "7.4.12",
-      "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.1/luau-web-checker-0.4.1.tgz",
+      "luau-web-checker": "https://github.com/Braden1996/luau-web-checker/releases/download/v0.4.2/luau-web-checker-0.4.2.tgz",
       "react": "19.3.1",
       "react-dom": "19.3.1",
-      "starlight-warcraft": "0.2.1"
+      "satteri": "0.10.5",
+      "starlight-warcraft": "0.2.2"
     }
   },
   "devDependencies": {
-    "@sgt-build/oxlint-config": "0.27.0",
-    "@sgt-build/oxlint-config-react": "0.27.0",
-    "@sgt-build/tsconfig": "0.27.0",
+    "@sgt-build/oxlint-config": "0.34.1",
+    "@sgt-build/oxlint-config-react": "0.34.1",
+    "@sgt-build/tsconfig": "0.34.1",
+    "@sgt-build/syncpack-config": "0.34.1",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009",
+    "syncpack": "15.5.0",
     "typescript": "6.0.3",
     "sharp": "0.35.5",
-    "@astrojs/markdown-satteri": "0.4.10",
-    "satteri": "0.10.5",
     "@types/node": "catalog:"
   }
 }

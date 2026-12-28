@@ -95,12 +95,13 @@ local base = serde.decode("json", baseText) :: Coverage
 
 -- Regressions the maintainer accepted, by category: { reason: string, [category]: { name } }.
 local ACCEPTED_PATH = "packages/runtimes/cli/src/coverage-accepted.json"
-local acceptedFile = serde.decode("json", fs.readFile(ACCEPTED_PATH)) :: { [string]: any }
+local acceptedFile = serde.decode("json", fs.readFile(ACCEPTED_PATH)) :: { [string]: string | { string } }
 local accepted: { [string]: { [string]: boolean } } = {}
 for key, names in acceptedFile do
 	if key ~= "reason" then
 		local set: { [string]: boolean } = {}
-		for _, name in names :: { string } do
+		assert(type(names) == "table", "expected a list of names for " .. key)
+		for _, name in names do
 			set[name] = true
 		end
 		accepted[key] = set
@@ -164,6 +165,7 @@ for _, category in sortedKeys(current) do
 end
 
 if acceptedCount > 0 then
+	assert(type(acceptedFile.reason) == "string", "missing reason for accepted coverage regressions")
 	table.insert(lines, "")
 	table.insert(
 		lines,

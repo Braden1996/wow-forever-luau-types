@@ -5,7 +5,7 @@
 local Json = {}
 
 -- Tables marked as objects; weak keys, so marking never keeps a table alive.
-local objects: { [any]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+local objects = setmetatable({} :: { [unknown]: boolean }, { __mode = "k" })
 
 -- Marks `t` as a JSON object (so it encodes as `{}` when empty) and returns it.
 function Json.object<T>(t: T): T
@@ -44,19 +44,19 @@ local function encode(value: unknown, indent: string): string
 	elseif value == nil then
 		return "null"
 	elseif type(value) == "table" then
-		local t = value :: { [any]: unknown }
+		local t = value :: { [unknown]: unknown }
 		local inner = indent .. "  "
 		if next(t) == nil then
 			return if objects[t] then "{}" else "[]"
 		end
 		if #t > 0 and not objects[t] then
 			local parts = {}
-			for _, item in ipairs(t) do
+			for _, item in ipairs(value :: { unknown }) do
 				table.insert(parts, inner .. encode(item, inner))
 			end
 			return "[\n" .. table.concat(parts, ",\n") .. "\n" .. indent .. "]"
 		end
-		local keys = {}
+		local keys: { string } = {}
 		for k in t do
 			table.insert(keys, tostring(k))
 		end

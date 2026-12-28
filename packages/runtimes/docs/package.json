@@ -17,12 +17,14 @@
     "test": "bun test"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "catalog:",
     "@astrojs/react": "catalog:",
     "@astrojs/starlight": "catalog:",
     "astro": "catalog:",
     "luau-web-checker": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "satteri": "catalog:",
     "starlight-warcraft": "catalog:"
   },
   "devDependencies": {
