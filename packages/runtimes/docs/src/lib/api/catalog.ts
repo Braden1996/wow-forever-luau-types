@@ -45,16 +45,16 @@ export interface Catalog {
   readonly events: ReadonlyMap<string, ApiEvent>;
   readonly namespaces: ReadonlyMap<string, Namespace>;
   readonly globals: readonly GlobalsPage[];
-  resolve(typeName: string): TypeTarget | undefined;
-  usedBy(target: TypeTarget): readonly Referrer[];
+  readonly resolve: (typeName: string) => TypeTarget | undefined;
+  readonly usedBy: (target: TypeTarget) => readonly Referrer[];
   /** The widget and its ancestors, nearest first. */
-  widgetChain(name: string): WidgetType[];
+  readonly widgetChain: (name: string) => WidgetType[];
   /** Direct subtypes of a widget. */
-  widgetChildren(name: string): WidgetType[];
+  readonly widgetChildren: (name: string) => WidgetType[];
   /** The structure's bases, transitively, nearest first. */
-  structureChain(name: string): Structure[];
+  readonly structureChain: (name: string) => Structure[];
   /** Structures that extend this one directly. */
-  structureChildren(name: string): Structure[];
+  readonly structureChildren: (name: string) => Structure[];
 }
 
 function byName<T extends { readonly name: string }>(items: readonly T[]): Map<string, T> {

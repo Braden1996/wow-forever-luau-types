@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-28
+
+### Changed
+
+- The addon template now checks compiled Lua against its declared host globals and reports unknown names.
+- The generator and documentation use Sergeant 0.34.1 and Woof 0.3.7. The definition file is unchanged from 0.7.2.
+
 ## [0.7.2] - 2026-12-18
 
 ### Fixed
@@ -184,7 +191,8 @@ All notable changes to this project are documented here. The format follows
 - CI (freshness, samples, strict generator, StyLua, selene, typos, actionlint, zizmor), a tag-triggered release, and
   Renovate for tools, actions and both upstream pins.
 
-[Unreleased]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.7.3...HEAD
+[0.7.3]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/Braden1996/wow-forever-luau-types/compare/v0.6.0...v0.7.0

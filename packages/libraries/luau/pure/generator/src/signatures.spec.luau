@@ -50,7 +50,7 @@ local function docFunction(signature: Signature, mayReturnNothing: boolean, pred
 	}
 end
 
-local function context(apis: Common.ApiRecords?): Common.Context
+local function context(apis: Common.ApiRecords?): Signatures.Sources
 	local docs = {
 		functions = {},
 		scriptObjects = {},
@@ -61,8 +61,7 @@ local function context(apis: Common.ApiRecords?): Common.Context
 		predicates = FAILURE_MODES,
 		errors = {},
 	} :: ApiDocs.DocSet
-	local partial = { docs = docs, apis = apis or { functions = {}, widgetMethods = {} } }
-	return (partial :: any) :: Common.Context
+	return { docs = docs, apis = apis or { functions = {}, widgetMethods = {} } }
 end
 
 local function resolve(name: string, _args: { Type }): string

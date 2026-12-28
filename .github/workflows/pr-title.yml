@@ -14,13 +14,18 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   pr-title:
+    name: pr-title
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - if: github.event_name == 'pull_request'
-        uses: Braden1996/sergeant-releases/actions/pr-title@v0.29.1 # zizmor: ignore[unpinned-uses]
+        uses: Braden1996/sergeant-releases/actions/pr-title@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           scopes: generator,definitions,upstream,supplements,template,tests,ci,docs,deps,repo,tools
       - name: Validate the automated upstream title

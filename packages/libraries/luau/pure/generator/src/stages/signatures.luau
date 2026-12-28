@@ -10,6 +10,7 @@ local Common = require("./common")
 local Names = require("./names")
 
 type Context = Common.Context
+export type Sources = { docs: ApiDocs.DocSet, apis: Common.ApiRecords }
 type Printed = Common.Printed
 type Type = TypeExpr.Type
 type Param = TypeExpr.Param
@@ -169,7 +170,7 @@ function Signatures.overloadSet(ctx: Context, sigs: { Signature }, selfType: str
 end
 
 -- Rules 1 to 4 of Signatures.reconcile.
-local function reconcileSources(ctx: Context, doc: Signature, ann: { Signature }?): ({ Signature }, string)
+local function reconcileSources(ctx: Sources, doc: Signature, ann: { Signature }?): ({ Signature }, string)
 	if ann == nil or #ann == 0 then
 		return { doc }, "docs"
 	end
@@ -254,7 +255,7 @@ end
 --      precondition such as RequiresValidActionSlot that fails by returning nothing) has every result optional,
 --      in every call shape, including the results rules 3 and 4 take from the annotations.
 -- The source is "docs+annotations" whenever rule 2, 3 or 4 changed anything, else "docs".
-function Signatures.reconcile(ctx: Context, docFn: ApiDocs.DocFunction, ann: { Signature }?): ({ Signature }, string)
+function Signatures.reconcile(ctx: Sources, docFn: ApiDocs.DocFunction, ann: { Signature }?): ({ Signature }, string)
 	local sigs, source = reconcileSources(ctx, docFn.signature, ann)
 	if ApiDocs.absentReasons(docFn, ctx.docs.predicates) then
 		return withOptionalResults(sigs), source
@@ -323,7 +324,7 @@ end
 
 -- How many declared functions and widget methods rule 5 of Signatures.reconcile applies to, by reason, per category
 -- (report.json's `absentResults`; api-shapes.json lists each API's reasons).
-function Signatures.absentSummary(ctx: Context): { [string]: { [string]: number } }
+function Signatures.absentSummary(ctx: Sources): { [string]: { [string]: number } }
 	local function count(records: { [string]: Common.ApiRecord }): { [string]: number }
 		local counts: { [string]: number } = Json.object({})
 		for _, record in records do

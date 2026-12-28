@@ -31,13 +31,14 @@ function luauFiles(dir: string): string[] {
     });
 }
 
-function create(addonDefinitions: readonly string[]): Promise<Checker> {
+async function create(addonDefinitions: readonly string[]): Promise<Checker> {
   const sources: Record<string, string> = {};
   for (const [index, file] of addonDefinitions.entries()) {
     sources[`@addon${String(index + 1)}`] = read(file);
   }
   // Match luau-lsp: samples opt into strict mode with their own --!strict directive.
-  return createAddonChecker(root, sources, false);
+  const checker = await createAddonChecker(root, sources, false);
+  return checker;
 }
 
 const passDirs = ["tests/pass", "templates"].flatMap((parent) =>

@@ -82,7 +82,9 @@ export function searchSymbols(
       hits.push({ entry, score: base + KIND_BONUS[entry[1]] - entry[3] * 5 });
     }
   }
-  return hits.toSorted((a, b) => b.score - a.score || a.entry[0].localeCompare(b.entry[0], "en")).slice(0, limit);
+  return hits
+    .toSorted((a, b) => (a.score === b.score ? a.entry[0].localeCompare(b.entry[0], "en") : b.score - a.score))
+    .slice(0, limit);
 }
 
 export const KIND_LABELS: Readonly<Record<SearchKind, string>> = {

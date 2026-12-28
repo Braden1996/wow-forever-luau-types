@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   check:
+    name: check
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -23,12 +24,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           seal-sysctl: true
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
-          woof-version: v0.3.6
+          woof-version: v0.3.7
       - uses: ./.github/actions/setup-workspace # zizmor: ignore[self-repository]
       - name: Set the coverage comparison base
         env:
@@ -39,9 +40,10 @@ jobs:
           elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then base="$BEFORE"
           else base="origin/main"; fi
           echo "COVERAGE_BASE=$base" >> "$GITHUB_ENV"
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/ci@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
 
   ci-ok:
+    name: ci-ok
     if: always()
     needs: [check]
     runs-on: ubuntu-24.04

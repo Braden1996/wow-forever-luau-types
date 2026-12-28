@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   bump:
+    name: bump
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -31,10 +32,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.1 # zizmor: ignore[unpinned-uses]
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.29.1 # zizmor: ignore[unpinned-uses]
+      - uses: Braden1996/sergeant-releases/actions/setup@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
-          woof-version: v0.3.6
+          woof-version: v0.3.7
       - name: an open bump pull request a maintainer has worked on is left alone
         id: existing
         env:

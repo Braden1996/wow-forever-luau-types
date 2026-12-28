@@ -18,13 +18,13 @@ const item = (name: string, count: number) => ({
 const groups: ListGroup[] = [
   {
     title: "C API namespaces",
-    items: sorted.filter((ns) => ns.name.startsWith("C_")).map((ns) => item(ns.name, ns.members.length)),
+    items: sorted.flatMap((ns) => (ns.name.startsWith("C_") ? [item(ns.name, ns.members.length)] : [])),
   },
   {
     title: "Global tables",
-    items: sorted
-      .filter((ns) => !ns.name.startsWith("C_"))
-      .map((ns) => item(ns.name, ns.members.length + ns.tables.length)),
+    items: sorted.flatMap((ns) =>
+      ns.name.startsWith("C_") ? [] : [item(ns.name, ns.members.length + ns.tables.length)],
+    ),
   },
 ];
 ---
