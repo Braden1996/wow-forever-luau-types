@@ -1,9 +1,11 @@
 import { fileURLToPath } from "node:url";
 
+import { satteriCollectHastText } from "@astrojs/markdown-satteri";
 import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import type { AstroUserConfig } from "astro";
 import { defineConfig } from "astro/config";
+import { htmlToHast } from "satteri";
 import { starlightWarcraft } from "starlight-warcraft";
 
 import { BASE } from "./src/lib/base.ts";
@@ -92,6 +94,19 @@ const config: AstroUserConfig = defineConfig({
       ],
     }),
     react(),
+    {
+      name: "check-markdown",
+      hooks: {
+        // Exercise both external dependencies before rendering thousands of pages.
+        // Starlight's Steps parses an ordered list with the native binding.
+        "astro:build:start": () => {
+          const tree = htmlToHast("<ol><li>Step</li></ol>", { fragment: true });
+          if (satteriCollectHastText(tree, undefined) !== "Step") {
+            throw new Error("The Markdown renderer lost the text of a Starlight step");
+          }
+        },
+      },
+    },
     {
       name: "check-internal-links",
       hooks: {
